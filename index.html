@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V62</title><meta name="crypte-version" content="62"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V63</title><meta name="crypte-version" content="63"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -129,7 +129,7 @@ async function refreshVersion22(){
  }catch{info.textContent='Impossible de vérifier la version en ligne. Réessaie dans un instant.'}
  finally{button.disabled=false}
 }
-function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Marche du loup ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button><button id='updateGame' class='b s' style='font-size:12px;min-height:30px;opacity:.85' onclick='refreshVersion22()'>↻ Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div>`)}
+function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Arsenal du chevalier ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button><button id='updateGame' class='b s' style='font-size:12px;min-height:30px;opacity:.85' onclick='refreshVersion22()'>↻ Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div>`)}
 function por(){let h=`<h2>Portail</h2><div class=sub>Carte</div>`;MP.forEach((n,i)=>{const ok=S.best>=i*300;h+=`<button class='b${(S.map|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.map=${i};sv();por()'>${ok?n:'🔒 '+n+' ('+fmt(i*300)+')'}</button>`});h+=`<div class=sub>Difficulté</div>`;DF.forEach((d,i)=>{const ok=i<=(S.dif|0);h+=`<button class='b${(S.df|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.df=${i};sv();por()'>${ok?d[0]+' · or ×'+d[2]:'🔒 '+d[0]}</button>`});show(h+`<div class=sub>Gagne une partie pour débloquer la difficulté suivante</div><button class='b s' onclick='menu()'>← Retour</button>`)}
 function gri(){let h=`<h2>Grimoire</h2><div class=sub>Arme niveau 5 → évolution légendaire au prochain choix</div>`;for(const k in EV){const d=S.dv&&S.dv[k];h+=`<div class='row ${d?'legend29':''}' ${d?`style="--legend:${color28(k,6)}"`:''}><div><b>${d?EV[k][1]:'???'}</b><br><small>${WP[k][0]} niv. 5 → niveau 6</small></div></div>`}show(h+`<button class='b' onclick='alliancesBook40()'>✦ Répertoire des symbioses</button><button class='b s' onclick='menu()'>← Retour</button>`)}
 function alliancesBook40(){
@@ -477,6 +477,8 @@ function hurt(d){if(p.iv>0||!(d>0))return;d=Math.max(1,Math.round(d-p.ar));if(G.
 function end(w){if(st=='menu'||st=='over')return;const xp42=classAward42(G,w);const g=Math.floor(G.gold*p.gm*G.df[2])+(w?200:0);S.tk=(S.tk|0)+G.k;S.runs=(S.runs||0)+1;S.wins=(S.wins||0)+(w?1:0);S.maxLevel=Math.max(S.maxLevel||0,p.lv);if(w&&(S.df|0)==(S.dif|0)&&(S.dif|0)<3)S.dif=(S.dif|0)+1;chal();S.g+=g;S.best=Math.max(S.best,G.t|0);sv();setSt('over');setTr(w?'win':'lose');show(`<h1 style="font-size:34px">${w?'VICTOIRE !':'TU ES MORT'}</h1><div class=sub style="font-size:17px">Temps : ${fmt(G.t)} · Monstres tués : ${G.k}<br>Niveau ${p.lv} · Boss vaincus : ${G.bk}<br>+${xp42.earned} XP pour ${CH[xp42.k]?.n||"la classe"}${xp42.up?" · Rang "+xp42.rank+" atteint !":""}</div><div class=gd>+${g} 🪙${G.cb?' · défis +'+G.cb:''}</div><button class=b onclick="start()">↻ REJOUER</button><button class="b s" onclick="menu()">Menu</button>`)}
 function lvlup(){setSt('lvl');p.canBanish=true;renderChoices()}
 const weaponTypes24={fou:'Mêlée',ham:'Mêlée',dag:'Distance',arc:'Distance',lan:'Distance',bou:'Magie',fdr:'Magie',aur:'Zone',gla:'Zone',sha:'Zone',orb:'Orbite',blades:'Orbite'};const CLASS_SKILLS55={
+ axe63:['Hache du rempart','🪓','Tourne sur toi-même : frappe et repousse les monstres tout autour.','Tourbillon du rempart','Balayage','#d8a278',0,48,3.8,1,.05,12],
+ halberd63:['Hallebarde de siège','⚒','Frappe en ligne et traverse les ennemis devant toi.','Brise-rempart','Percée','#aabfe0',150,31,3.05,1,.05,14],
  shield55:['Bastion d’acier','🛡','Coup de bouclier : repousse les monstres et réduit le prochain coup subi.','Bastion indomptable','Zone','#b4cbe0',108,39,3.8,1,.05,12],
  venom55:['Fiole de venin','🧪','Brise une fiole près d’un ennemi : le nuage inflige des dégâts répétés.','Venin de la nuit','Magie','#78c455',174,33,4.2,3,.54,8],
  well55:['Puits arcanique','✴','Attire les monstres vers un point ; ralentit les boss sans les déplacer.','Singularité','Magie','#ad7cf7',181,43,4.9,3,.46,7],
@@ -485,6 +487,9 @@ const weaponTypes24={fou:'Mêlée',ham:'Mêlée',dag:'Distance',arc:'Distance',l
  snare55:['Collet de ronces','⌁','Tend un piège au sol : il mord et ralentit les ennemis qui le franchissent.','Entraves sauvages','Zone','#bfa366',182,37,4.4,1,.35,17]
 };
 const CLASS_PAIRS55={
+ 'axe63+shield55':['Forteresse tournoyante','Un cercle de fer repousse la horde et renforce la garde.',0,78,18,40,'guard','shield55'],
+ 'fou+halberd63':['Fente du croisé','Un choc perforant éclate au milieu des ennemis.',148,38,16,56,'pierce'],
+ 'axe63+halberd63':['Rupture du siège','Une onde de choc brise les rangs ennemis tout autour.',0,87,20,47,'bell'],
  'fou+shield55':['Rempart du serment','Un choc de mêlée plus fort qui prépare une garde renforcée.',0,68,16,30,'guard'],
  'blades+shield55':['Bastion tournoyant','Les lames et le bouclier repoussent très largement autour de toi.',0,102,18,37,'repel'],
  'dag+venom55':['Dague envenimée','Un coup ciblé infuse du poison puis répand un nuage accru.',150,37,17,31,'venom'],
@@ -499,7 +504,7 @@ const CLASS_PAIRS55={
  'lan+snare55':['Pieu sylvestre','Un piège plus petit mais brutal mord près de ta lance.',159,38,16,65,'pierce']
 };
 for(const [id,q] of Object.entries(CLASS_SKILLS55)){WP[id]=[q[0],q[1],q[2]];EV[id]=[null,q[3]];weaponTypes24[id]=q[4]}
-const CLASS_WEAPONS54={kn:['fou','blades','shield55'],rg:['dag','sha','venom55'],mg:['orb','gla','well55'],pa:['fdr','ham','shrine55'],py:['bou','aur','pillar55'],rd:['arc','lan','snare55']};
+const CLASS_WEAPONS54={kn:['fou','blades','shield55','axe63','halberd63'],rg:['dag','sha','venom55'],mg:['orb','gla','well55'],pa:['fdr','ham','shrine55'],py:['bou','aur','pillar55'],rd:['arc','lan','snare55']};
 function classWeapons54(k){return CLASS_WEAPONS54[k]||[]}
 function classPairs55(k){const w=classWeapons54(k),out=[];for(let i=0;i<w.length;i++)for(let j=i+1;j<w.length;j++)out.push(alliance40Key(w[i],w[j]));return out}
 function weaponAllowed23(k){
@@ -522,7 +527,7 @@ const alliance40Profiles={
 };
 const alliance40Marks={fou:'sang',ham:'choc',dag:'éclat',arc:'perce',lan:'élan',bou:'feu',fdr:'foudre',aur:'braise',gla:'givre',sha:'ombre',orb:'orbe',blades:'acier'};
 const alliance40Key=(a,b)=>[a,b].sort().join('+');
-function alliance40Info(key){const [a,b]=key.split('+');const custom=CLASS_PAIRS55[key];if(custom)return {key,a,b,name:custom[0],icon:'✦',desc:custom[1]+' · toutes les '+custom[4]+' s au combat.',custom,skill:CLASS_SKILLS55[a]?a:b};if(CLASS_SKILLS55[a]||CLASS_SKILLS55[b])return null;if(!EV[a]||!EV[b]||a===b||weaponTypes24[a]===weaponTypes24[b]&&key!=='arc+lan')return null;if(key==='aur+bou')return {key,a,b,name:'Cœur du Brasier',icon:'☀',desc:'Une boule de feu qui explose dans ton aura gagne 25 % de dégâts et de rayon.'};
+function alliance40Info(key){const [a,b]=key.split('+');const custom=CLASS_PAIRS55[key];if(custom)return {key,a,b,name:custom[0],icon:'✦',desc:custom[1]+' · toutes les '+custom[4]+' s au combat.',custom,skill:custom[7]||(CLASS_SKILLS55[a]?a:b)};if(CLASS_SKILLS55[a]||CLASS_SKILLS55[b])return null;if(!EV[a]||!EV[b]||a===b||weaponTypes24[a]===weaponTypes24[b]&&key!=='arc+lan')return null;if(key==='aur+bou')return {key,a,b,name:'Cœur du Brasier',icon:'☀',desc:'Une boule de feu qui explose dans ton aura gagne 25 % de dégâts et de rayon.'};
  const type=key==='arc+lan'?'Distance|Mêlée':[weaponTypes24[a],weaponTypes24[b]].sort().join('|'),v=alliance40Profiles[type];if(!v)return null;
  const marks=[alliance40Marks[a],alliance40Marks[b]],m=k=>marks.includes(k);
  const tags=(m('feu')||m('braise')?' · brûlure':'')+(m('givre')?' · gel':'' )+(m('sang')?' · soin léger':'')+(m('foudre')?' · arc électrique':'')+(m('ombre')?' · voile bref':'')+(m('perce')?' · frappe puissante':'')+(m('élan')?' · portée accrue':'');
@@ -564,7 +569,30 @@ function queueField55(id,L,cx,cy,setup=null){
  const u={id,L,x:cx,y:cy,r:isPair?setup[3]:radius+L*4,role,t,start:t+wait,next:t+wait,end:t+wait+(id==='snare55'?1.1:interval*pulses+.22),left:pulses+(L>=6&&id==='shrine55'?1:0),d:(isPair?setup[5]:base+2.7*L)*p.dm,last:-99};
  G.fields55??=[];if(G.fields55.length>=8)G.fields55.shift();G.fields55.push(u);return true
 }
+function castKnightWeapon63(id,L,fire){
+ const axe=id==='axe63';
+ if(!fire(id,axe?3.7-.18*(L-1):2.9-.18*(L-1)))return;
+ if(axe){
+  const r=47+6*L,targets=around(p.x,p.y,r+40).filter(e=>!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<=r+e.r);
+  if(!targets.length){p.tm[id]=.18;return}
+  FX.push({k:'ex',x:p.x,y:p.y,t:.33,r,id,L});
+  for(const e of targets){hit(e,(17+5*L)*p.dm,165);if(st!=='play')return}
+  snd(262,.21,'triangle',.055,-140);
+ }else{
+  const reach=101+10*L,wide=12+1.6*L,target=near(p.x,p.y,reach+15);
+  if(!target){p.tm[id]=.16;return}
+  const a=Math.atan2(target.y-p.y,target.x-p.x),dx=Math.cos(a),dy=Math.sin(a);
+  FX.push({k:'sl',x:p.x,y:p.y,d:1,a,t:.23,dur:.23,w:reach/1.3,hh:wide,leg:L>=6,id,L,noblock:1});
+  for(const e of around(p.x,p.y,reach+40)){
+   if(e.dead)continue;const x=e.x-p.x,y=e.y-p.y,v=x*dx+y*dy;
+   if(v<0||v>reach+e.r||Math.abs(-x*dy+y*dx)>wide+e.r)continue;
+   hit(e,(16+6*L)*p.dm,120);if(st!=='play')return;
+  }
+  snd(420,.15,'triangle',.045,-215);
+ }
+}
 function castClassSkill55(id,L,fire){
+ if(id==='axe63'||id==='halberd63')return castKnightWeapon63(id,L,fire);
  const cfg=CLASS_SKILLS55[id];if(!cfg||!fire(id,Math.max(1.7,cfg[8]-.25*(L-1))))return;
  const reach=cfg[6],target=reach?near(p.x,p.y,reach):null;if(reach&&!target){p.tm[id]=.18;return}
  const self=id==='shield55'||id==='shrine55',cx=self?p.x:target.x,cy=self?p.y:target.y;
@@ -613,7 +641,7 @@ function drawClassFields55(X,Y,on,t){
  }
 }
 const CLASS_PICK44={
- kn:{n:'Bastion de fer',i:'⬟',d:'+10 PV max et +1 armure par rang.',w:['fou','blades','shield55'],p:['vig','arm','ward','heart']},
+ kn:{n:'Bastion de fer',i:'⬟',d:'+10 PV max et +1 armure par rang.',w:['fou','blades','shield55','axe63','halberd63'],p:['vig','arm','ward','heart']},
  rg:{n:'Danse des ombres',i:'◈',d:'+7 % de vitesse et +3 points de critique par rang.',w:['dag','sha','venom55'],p:['vit','luck','fur','blood']},
  mg:{n:'Canalisation arcanique',i:'✦',d:'−7 % de recharge d’arme par rang.',w:['orb','gla','well55'],p:['cel','mag','eye','fur']},
  pa:{n:'Grâce sacrée',i:'✚',d:'+0,65 PV régénéré par seconde et +6 PV max par rang.',w:['fdr','ham','shrine55'],p:['vig','heart','ward','mag']},
@@ -664,7 +692,7 @@ function legendaryHalo29(px,py,r,id,t){const col=color28(id,6);x.save();x.global
 function segDistance28(ax,ay,bx,by,px,py){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,u=l?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l)):0;return (ax+u*dx-px)**2+(ay+u*dy-py)**2}
 function blocked28(q,ax,ay,bx,by){const touch=(cx,cy,r)=>segDistance28(ax,ay,bx,by,cx,cy)<=r*r;
  for(const v of PR){if(v.t<=0||!['dag','arc','lan'].includes(v.id))continue;if(segDistance28(ax-(v.px??v.x),ay-(v.py??v.y),bx-v.x,by-v.y,0,0)<=(v.fb?12:8)**2||touch(v.x,v.y,v.fb?12:8)){v.pi--;if(v.pi<=0)v.t=0;return v.id||'dag'}}
- for(const f of FX){if(f.t<=0||!f.id)continue;if(f.k==='sl'){if(f.id==='blades'){if(touch(f.x,f.y,17))return f.id;continue}const a=f.a||0,dx=Math.cos(a),dy=Math.sin(a),cx=f.x+dx*f.w*.6,cy=f.y+dy*f.w*.6;const steps=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/5));for(let j=0;j<=steps;j++){const xx=ax+(bx-ax)*j/steps-cx,yy=ay+(by-ay)*j/steps-cy;if(Math.abs(xx*dx+yy*dy)<f.w*.7+4&&Math.abs(-xx*dy+yy*dx)<(f.hh||24)+4)return f.id}}}
+ for(const f of FX){if(f.t<=0||!f.id||f.noblock)continue;if(f.k==='sl'){if(f.id==='blades'){if(touch(f.x,f.y,17))return f.id;continue}const a=f.a||0,dx=Math.cos(a),dy=Math.sin(a),cx=f.x+dx*f.w*.6,cy=f.y+dy*f.w*.6;const steps=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/5));for(let j=0;j<=steps;j++){const xx=ax+(bx-ax)*j/steps-cx,yy=ay+(by-ay)*j/steps-cy;if(Math.abs(xx*dx+yy*dy)<f.w*.7+4&&Math.abs(-xx*dy+yy*dx)<(f.hh||24)+4)return f.id}}}
  return null;
 }
 /* Héros approuvés : atlases PNG/WebP de poses, rendu uniquement. */

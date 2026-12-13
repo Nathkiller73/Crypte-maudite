@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V39</title><meta name="crypte-version" content="39"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V40</title><meta name="crypte-version" content="40"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -99,9 +99,11 @@ async function refreshVersion22(){
  }catch{info.textContent='Impossible de vérifier la version en ligne. Réessaie dans un instant.'}
  finally{button.disabled=false}
 }
-function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Symbiose légendaire ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button><button id='updateGame' class='b s' style='font-size:12px;min-height:30px;opacity:.85' onclick='refreshVersion22()'>↻ Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div>`)}
+function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Alliances légendaires ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button><button id='updateGame' class='b s' style='font-size:12px;min-height:30px;opacity:.85' onclick='refreshVersion22()'>↻ Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div>`)}
 function por(){let h=`<h2>Portail</h2><div class=sub>Carte</div>`;MP.forEach((n,i)=>{const ok=S.best>=i*300;h+=`<button class='b${(S.map|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.map=${i};sv();por()'>${ok?n:'🔒 '+n+' ('+fmt(i*300)+')'}</button>`});h+=`<div class=sub>Difficulté</div>`;DF.forEach((d,i)=>{const ok=i<=(S.dif|0);h+=`<button class='b${(S.df|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.df=${i};sv();por()'>${ok?d[0]+' · or ×'+d[2]:'🔒 '+d[0]}</button>`});show(h+`<div class=sub>Gagne une partie pour débloquer la difficulté suivante</div><button class='b s' onclick='menu()'>← Retour</button>`)}
-function gri(){let h=`<h2>Grimoire</h2><div class=sub>Arme niveau 5 → évolution légendaire au prochain choix</div>`;for(const k in EV){const d=S.dv&&S.dv[k];h+=`<div class='row ${d?'legend29':''}' ${d?`style="--legend:${color28(k,6)}"`:''}><div><b>${d?EV[k][1]:'???'}</b><br><small>${WP[k][0]} niv. 5 → niveau 6</small></div></div>`}h+=`<div class='row ${S.sy39?'legend29':''}' ${S.sy39?'style="--legend:#ffd079"':''}><div><b>${S.sy39?'Cœur du Brasier':'Symbiose inconnue'}</b><br><small>Aura enflammée légendaire + Boules de feu légendaires</small></div></div>`;show(h+`<button class='b s' onclick='menu()'>← Retour</button>`)}
+function gri(){let h=`<h2>Grimoire</h2><div class=sub>Arme niveau 5 → évolution légendaire au prochain choix</div>`;for(const k in EV){const d=S.dv&&S.dv[k];h+=`<div class='row ${d?'legend29':''}' ${d?`style="--legend:${color28(k,6)}"`:''}><div><b>${d?EV[k][1]:'???'}</b><br><small>${WP[k][0]} niv. 5 → niveau 6</small></div></div>`}show(h+`<button class='b' onclick='alliancesBook40()'>✦ Répertoire des symbioses</button><button class='b s' onclick='menu()'>← Retour</button>`)}
+function alliancesBook40(){const all=alliance40All(),seen=k=>!!(S.links40?.[k]||(k==='aur+bou'&&S.sy39));let h=`<h2>Symbioses</h2><div class=sub>${all.filter(x=>seen(x.key)).length} sur ${all.length} découvertes. Les deux armes doivent être légendaires et de familles différentes. Deux liens maximum par partie ; une arme ne peut appartenir qu’à un lien.</div>`;for(const v of all){h+=`<div class='row ${seen(v.key)?'legend29':''}' ${seen(v.key)?'style="--legend:#ffd079"':''}><div><b>${seen(v.key)?v.name:'À découvrir'}</b><br><small>${WP[v.a][0]} + ${WP[v.b][0]}</small><br><small>${v.desc}</small></div></div>`}show(h+`<button class='b s' onclick='gri()'>← Retour</button>`)}
+
 function tro(){let h=`<h2>Trophées</h2><div class=row><div>Meilleur temps : <b>${fmt(S.best)}</b><br>Parties : <b>${S.runs||0}</b> · Victoires : <b>${S.wins||0}</b><br>Niveau record : <b>${S.maxLevel||0}</b><br>Monstres tués : <b>${S.tk|0}</b><br>Évolutions : <b>${Object.keys(S.dv||{}).length}/6</b></div></div><div class=sub>Défis du jour et de la semaine</div>`;for(const c of chs_())h+=`<div class=row><div><small>${c.k=='d'?'Jour':'Semaine'}</small> ${c.t}</div><b>${(S.cd||{})[c.id]?'✔':'🪙'+c.rw}</b></div>`;show(h+`<button class='b s' onclick='menu()'>← Retour</button>`)}
 function opt(){show(`<h2>Réglages</h2><button class='b s' onclick='S.mus=S.mus?0:1;sv();opt()'>Musique : ${S.mus?'coupée':'activée'}</button><button class='b s' onclick='S.sfx=S.sfx?0:1;sv();opt()'>Effets sonores : ${S.sfx?'coupés':'activés'}</button><button class='b s' onclick='S.lo=S.lo?0:1;sv();opt()'>Effets réduits : ${S.lo?'oui':'non'}</button><button class='b s' onclick='menu()'>← Retour</button>`)}
 /* v3 */
@@ -333,9 +335,54 @@ function hurt(d){if(p.iv>0)return;d=Math.max(1,Math.round(d-p.ar));p.hp-=d;p.iv=
 function end(w){if(st=='menu'||st=='over')return;const g=Math.floor(G.gold*p.gm*G.df[2])+(w?200:0);S.tk=(S.tk|0)+G.k;S.runs=(S.runs||0)+1;S.wins=(S.wins||0)+(w?1:0);S.maxLevel=Math.max(S.maxLevel||0,p.lv);if(w&&(S.df|0)==(S.dif|0)&&(S.dif|0)<3)S.dif=(S.dif|0)+1;chal();S.g+=g;S.best=Math.max(S.best,G.t|0);sv();setSt('over');setTr(w?'win':'lose');show(`<h1 style="font-size:34px">${w?'VICTOIRE !':'TU ES MORT'}</h1><div class=sub style="font-size:17px">Temps : ${fmt(G.t)} · Monstres tués : ${G.k}<br>Niveau ${p.lv} · Boss vaincus : ${G.bk}</div><div class=gd>+${g} 🪙${G.cb?' · défis +'+G.cb:''}</div><button class=b onclick="start()">↻ REJOUER</button><button class="b s" onclick="menu()">Menu</button>`)}
 function lvlup(){setSt('lvl');p.canBanish=true;renderChoices()}
 const weaponTypes24={fou:'Mêlée',ham:'Mêlée',dag:'Distance',arc:'Distance',lan:'Distance',bou:'Magie',fdr:'Magie',aur:'Zone',gla:'Zone',sha:'Zone',orb:'Orbite',blades:'Orbite'};function weaponAllowed23(k){return !!p.w[k]||!Object.keys(p.w).some(id=>p.w[id]>0&&weaponTypes24[id]===weaponTypes24[k])}
-const FUSION39={name:'Cœur du Brasier',icon:'☀',desc:'Une boule de feu qui explose dans ton aura gagne 25 % de dégâts et 25 % de rayon.'};
-function fusionEligible39(){return p.w.aur===6&&p.w.bou===6&&!p.fusion39}
-function blastStats39(q){const base=36+7*q.L,fused=!!(p.fusion39&&p.w.aur===6&&p.w.bou===6&&q.L===6&&(q.x-p.x)**2+(q.y-p.y)**2<=(34+9*p.w.aur)**2);return {r:base*(fused?1.25:1),d:q.d*(fused?1.25:1),fused};}
+const alliance40Profiles={
+ 'Distance|Magie':['Impact arcanique','Explosion à distance',64,210,11,56,28],
+ 'Distance|Mêlée':['Entaille du guetteur','Coup d’onde sur une cible proche',69,116,8,56,138],
+ 'Distance|Orbite':['Ricochet spectral','Éclats autour d’une cible éloignée',56,208,9,47,45],
+ 'Distance|Zone':['Piège du pisteur','Zone de ralentissement à distance',76,205,12,42,38],
+ 'Magie|Mêlée':['Frappe runique','Éruption autour du combattant',83,0,9,57,120],
+ 'Magie|Orbite':['Bouclier occulte','Impulsion proche et écran contre les projectiles',73,0,12,43,100],
+ 'Magie|Zone':['Tempête de runes','Décharge de zone autour d’une cible',86,135,12,52,36],
+ 'Mêlée|Orbite':['Cercle du bretteur','Garde tournante qui repousse la horde',91,0,10,49,185],
+ 'Mêlée|Zone':['Onde du gardien','Onde proche qui repousse et ralentit',100,0,12,42,157],
+ 'Orbite|Zone':['Sanctuaire spectral','Anneau défensif qui absorbe les projectiles proches',106,0,14,39,95]
+};
+const alliance40Marks={fou:'sang',ham:'choc',dag:'éclat',arc:'perce',lan:'élan',bou:'feu',fdr:'foudre',aur:'braise',gla:'givre',sha:'ombre',orb:'orbe',blades:'acier'};
+const alliance40Key=(a,b)=>[a,b].sort().join('+');
+function alliance40Info(key){const [a,b]=key.split('+');if(!EV[a]||!EV[b]||a===b||weaponTypes24[a]===weaponTypes24[b])return null;if(key==='aur+bou')return {key,a,b,name:'Cœur du Brasier',icon:'☀',desc:'Une boule de feu qui explose dans ton aura gagne 25 % de dégâts et de rayon.'};
+ const type=[weaponTypes24[a],weaponTypes24[b]].sort().join('|'),v=alliance40Profiles[type];if(!v)return null;
+ const marks=[alliance40Marks[a],alliance40Marks[b]],m=k=>marks.includes(k);
+ const tags=(m('feu')||m('braise')?' · brûlure':'')+(m('givre')?' · gel':'' )+(m('sang')?' · soin léger':'')+(m('foudre')?' · arc électrique':'')+(m('ombre')?' · voile bref':'')+(m('perce')?' · frappe puissante':'')+(m('élan')?' · portée accrue':'');
+ return {key,a,b,name:v[0],icon:'✦',desc:v[1]+tags+' · toutes les '+v[4]+' s au combat.',v,marks,type}
+}
+function alliance40All(){const ids=Object.keys(EV),out=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){let v=alliance40Info(alliance40Key(ids[i],ids[j]));if(v)out.push(v)}return out}
+function alliance40Eligible(key){
+ const s=alliance40Info(key), active=p.links40||[];if(!s||active.length>=2||p.w[s.a]!==6||p.w[s.b]!==6)return false;
+ return !active.some(k=>k.split('+').some(w=>w===s.a||w===s.b))
+}
+function alliance40Choices(){let ids=Object.keys(p.w).filter(k=>p.w[k]===6),out=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const k=alliance40Key(ids[i],ids[j]);if(alliance40Eligible(k))out.push(['s',k])}return out}
+function blastStats39(q){const base=36+7*q.L,fused=!!(p.links40?.includes('aur+bou')&&p.w.aur===6&&p.w.bou===6&&q.L===6&&(q.x-p.x)**2+(q.y-p.y)**2<=(34+9*p.w.aur)**2);return {r:base*(fused?1.25:1),d:q.d*(fused?1.25:1),fused};}
+function pulseAlliances40(){for(const k of p.links40||[]){
+ if(k==='aur+bou'||(p.next40?.[k]||0)>G.t)continue;
+ const f=alliance40Info(k);if(!f||p.w[f.a]!==6||p.w[f.b]!==6)continue;
+ const [,,baseR,reach,delay,baseD,push]=f.v,m=tag=>f.marks.includes(tag),dr=m('élan')?35:0;
+ const t=near(p.x,p.y,(reach||baseR)+dr);if(!t)continue;
+ const x=reach?t.x:p.x,y=reach?t.y:p.y,r=baseR+(m('éclat')?10:0);
+ p.next40??={};p.next40[k]=G.t+delay;
+ FX.push({k:'ex',x,y,r,t:.37,id:f.a,L:6});FX.push({k:'ic',x,y,r:r*.86,t:.47,id:f.b,L:6});
+ const d=baseD*(m('perce')?1.19:1)*(m('acier')?1.10:1)*p.dm;
+ let count=0,target=null;
+ for(const e of around(x,y,r+32)){if(e.dead||(e.x-x)**2+(e.y-y)**2>(r+e.r)**2)continue;
+  if(m('feu')||m('braise'))e.bn=Math.max(e.bn||0,1.3);
+  if(m('givre')||f.type==='Distance|Zone'||f.type==='Mêlée|Zone')e.sl=Math.max(e.sl||0,e.B?.35:1.0);
+  hit(e,d,push+(m('choc')?45:0));count++;if(!target||target.dead)target=e;
+  if(st!=='play')return;
+ }
+ if(m('foudre')){const relay=around(x,y,r+72).find(e=>!e.dead&&e!==target&&(e.x-x)**2+(e.y-y)**2>r*r&&(e.x-x)**2+(e.y-y)**2<=(r+72)**2);if(relay){FX.push({k:'ex',x:relay.x,y:relay.y,r:21,t:.22,id:'fdr',L:6});hit(relay,d*.65,32);if(st!=='play')return}}
+ if(m('sang')&&count)p.hp=Math.min(p.mh,p.hp+Math.min(count,5)*1.5);
+ if(m('ombre')&&count)p.iv=Math.max(p.iv||0,.25);
+ if(f.type==='Magie|Orbite'||f.type==='Orbite|Zone'){const rr=r+(m('orbe')?12:0);for(let i=EP.length-1;i>=0;i--)if((EP[i].x-p.x)**2+(EP[i].y-p.y)**2<rr*rr)EP.splice(i,1)}
+}}
 const passCaps38={vig:3,vit:2,pui:2,cel:2,mag:3,arm:2,fur:3,blood:2,eye:2,heart:3,luck:3,ward:2};
 const fallback38={heal:['Festin','🍖','Restaure 40 % des PV'],shield:['Sceau protecteur','🕯','Protège pendant 4 secondes à la reprise'],or:['Bourse','💰','+25 or']};
 function shuffle38(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -344,18 +391,19 @@ function makeChoices38(){
  const evo=shuffle38(Object.keys(EV).filter(k=>p.w[k]===5).map(k=>['e',k]));
  const arms=shuffle38(Object.keys(WP).filter(k=>weaponAllowed23(k)&&(!bans.has(k)||p.w[k]>0)&&(p.w[k]|0)<5&&(p.w[k]>0||owned<5)).map(k=>['w',k]));
  const pass=shuffle38(Object.keys(PS).filter(k=>!bans.has(k)&&(p.ps[k]|0)<(passCaps38[k]||2)).map(k=>['p',k]));
- const picks=[];if(fusionEligible39())picks.push(['s','inferno']);
+ const picks=[];const links=shuffle38(alliance40Choices());if(links.length)picks.push(links.shift());
  if(evo.length)picks.push(evo.shift());
  if(arms.length)picks.push(arms.shift());
- if(pass.length)picks.push(pass.shift());
- picks.push(...evo,...shuffle38(arms.concat(pass)));
+ if(pass.length&&picks.length<3)picks.push(pass.shift());
+ if(links.length&&picks.length<3)picks.push(links.shift());
+ picks.push(...evo,...links,...shuffle38(arms.concat(pass)));
  for(const k of (p.hp>=p.mh?['shield','or','heal']:['heal','shield','or']))picks.push(['x',k]);
  return picks.slice(0,3);
 }
-function renderChoices(){snd(500,.3,'square',.06,600);CHO=makeChoices38();let h=`<h2>Niveau ${p.lv} !</h2><div class=sub>Choisis une amélioration</div><div class=sub>Une arme par catégorie · les reliques renforcent aussi ton personnage</div>`;CHO.forEach(([t,k],i)=>{let n,ic,d,l;if(t==='s'){n=FUSION39.name;ic=FUSION39.icon;d=FUSION39.desc;l='SYMBIOSE LÉGENDAIRE'}else if(t=='e'){n=EV[k][1];ic='✨';d='ÉVOLUTION de '+WP[k][0];l='LÉGENDAIRE'}else if(t=='x'){[n,ic,d]=fallback38[k];l=''}else{const a=(t=='w'?WP:PS)[k],c=t=='w'?(p.w[k]|0):p.ps[k];n=a[0];ic=a[1];d=a[2];l=(t==='w'?weaponTypes24[k]+' · ':'Relique · ')+(c?`Niv. ${c} → ${c+1}`:'NOUVEAU')}h+=`<button class='card ${(t==='e'||t==='s')?'legend29':''}' ${t==='s'?'style="--legend:#ffd079"':t==='e'?`style="--legend:${color28(k,6)}"`:''} onclick="pu(${i})"><i>${ic}</i><span><b>${n}</b> <small>${l}</small><br>${d}</span></button>`});h+=`<button class='b s' ${p.rerolls<=0?'disabled':''} onclick='rerollV5()'>Relancer (${p.rerolls})</button>`;if(p.canBanish&&CHO.some(([t,k])=>t==='p'||(t==='w'&&!p.w[k])))h+=`<div class=sub>Exclure une option pour cette partie :</div><div class=row>${CHO.map(([t,k],i)=>(t==='p'||(t==='w'&&!p.w[k]))?`<button class=b2 onclick='banishV5(${i})'>${(t=='w'?WP:PS)[k][1]}</button>`:'').join('')}</div>`;show(h)}
+function renderChoices(){snd(500,.3,'square',.06,600);CHO=makeChoices38();let h=`<h2>Niveau ${p.lv} !</h2><div class=sub>Choisis une amélioration</div><div class=sub>Une arme par catégorie · les reliques renforcent aussi ton personnage</div>`;CHO.forEach(([t,k],i)=>{let n,ic,d,l;if(t==='s'){const pair=alliance40Info(k);n=pair.name;ic=pair.icon;d=WP[pair.a][0]+' + '+WP[pair.b][0]+' · '+pair.desc;l='SYMBIOSE LÉGENDAIRE'}else if(t=='e'){n=EV[k][1];ic='✨';d='ÉVOLUTION de '+WP[k][0];l='LÉGENDAIRE'}else if(t=='x'){[n,ic,d]=fallback38[k];l=''}else{const a=(t=='w'?WP:PS)[k],c=t=='w'?(p.w[k]|0):p.ps[k];n=a[0];ic=a[1];d=a[2];l=(t==='w'?weaponTypes24[k]+' · ':'Relique · ')+(c?`Niv. ${c} → ${c+1}`:'NOUVEAU')}h+=`<button class='card ${(t==='e'||t==='s')?'legend29':''}' ${t==='s'?'style="--legend:#ffd079"':t==='e'?`style="--legend:${color28(k,6)}"`:''} onclick="pu(${i})"><i>${ic}</i><span><b>${n}</b> <small>${l}</small><br>${d}</span></button>`});h+=`<button class='b s' ${p.rerolls<=0?'disabled':''} onclick='rerollV5()'>Relancer (${p.rerolls})</button>`;if(p.canBanish&&CHO.some(([t,k])=>t==='p'||(t==='w'&&!p.w[k])))h+=`<div class=sub>Exclure une option pour cette partie :</div><div class=row>${CHO.map(([t,k],i)=>(t==='p'||(t==='w'&&!p.w[k]))?`<button class=b2 onclick='banishV5(${i})'>${(t=='w'?WP:PS)[k][1]}</button>`:'').join('')}</div>`;show(h)}
 function rerollV5(){if(st!='lvl'||p.rerolls<=0)return;p.rerolls--;renderChoices()}
 function banishV5(i){if(st!='lvl'||!p.canBanish||!CHO[i])return;const [t,k]=CHO[i];if(t!=='p'&&(t!=='w'||p.w[k]>0))return;p.banish.push(k);p.canBanish=false;renderChoices()}
-function pu(i){if(st!='lvl'||!CHO[i])return;const[t,k]=CHO[i];if(t==='w'&&!weaponAllowed23(k)){renderChoices();return}if(t==='s'){if(k!=='inferno'||!fusionEligible39()){renderChoices();return}p.fusion39=true;S.sy39=true;sv();G.fl=.45;FX.push({k:'ex',x:p.x,y:p.y,t:.3,r:88,id:'aur',L:6});say(FUSION39.name+' !');snd(300,.8,'sawtooth',.07,900)}else if(t=='e'){if(p.w[k]!==5||!EV[k]){renderChoices();return}p.w[k]=6;S.dv=S.dv||{};S.dv[k]=1;sv();sh=14;G.fl=.5;FX.push({k:'ex',x:p.x,y:p.y,t:.3,r:160});FX.push({k:'rn',x:p.x,y:p.y,t:1.2});say(EV[k][1]+' !');snd(300,.8,'sawtooth',.08,900)}else if(t=='w')p.w[k]=(p.w[k]|0)+1;else if(t=='p'){if(!PS[k]||(p.ps[k]|0)>=(passCaps38[k]||2)){renderChoices();return}p.ps[k]=(p.ps[k]|0)+1;calc();if(k=='vig')p.hp+=20;if(k=='heart')p.hp+=15;if(k=='ward')p.hp+=5}else if(k==='heal')p.hp=Math.min(p.mh,p.hp+p.mh*.4);else if(k==='shield')p.iv=Math.max(p.iv||0,4);else G.gold+=25;hide();setSt('play');if(p.xp>=p.nx)lvl()}
+function pu(i){if(st!='lvl'||!CHO[i])return;const[t,k]=CHO[i];if(t==='w'&&!weaponAllowed23(k)){renderChoices();return}if(t==='s'){if(!alliance40Eligible(k)){renderChoices();return}const pair=alliance40Info(k);p.links40??=[];p.links40.push(k);p.next40??={};p.next40[k]=G.t+2;S.links40??={};S.links40[k]=1;if(k==='aur+bou')S.sy39=true;sv();G.fl=.45;FX.push({k:'ex',x:p.x,y:p.y,t:.3,r:88,id:pair.a,L:6});say(pair.name+' !');snd(300,.8,'sawtooth',.07,900)}else if(t=='e'){if(p.w[k]!==5||!EV[k]){renderChoices();return}p.w[k]=6;S.dv=S.dv||{};S.dv[k]=1;sv();sh=14;G.fl=.5;FX.push({k:'ex',x:p.x,y:p.y,t:.3,r:160});FX.push({k:'rn',x:p.x,y:p.y,t:1.2});say(EV[k][1]+' !');snd(300,.8,'sawtooth',.08,900)}else if(t=='w')p.w[k]=(p.w[k]|0)+1;else if(t=='p'){if(!PS[k]||(p.ps[k]|0)>=(passCaps38[k]||2)){renderChoices();return}p.ps[k]=(p.ps[k]|0)+1;calc();if(k=='vig')p.hp+=20;if(k=='heart')p.hp+=15;if(k=='ward')p.hp+=5}else if(k==='heal')p.hp=Math.min(p.mh,p.hp+p.mh*.4);else if(k==='shield')p.iv=Math.max(p.iv||0,4);else G.gold+=25;hide();setSt('play');if(p.xp>=p.nx)lvl()}
 function lvl(){p.xp-=p.nx;p.lv++;p.nx=Math.floor(5+p.lv*3.2+p.lv*p.lv*.55);lvlup()}
 /* mise à jour */
 const palette28={fou:['#ffb52c','#dc46ff'],ham:['#b4bdc9','#ff3927'],dag:['#83cfff','#b94aff'],arc:['#ffd58b','#54ff9d'],lan:['#effaff','#ffd34b'],bou:['#ff8b24','#36aaff'],fdr:['#8edaff','#b860ff'],gla:['#82eaff','#ffffff'],aur:['#ff9c35','#f12745'],sha:['#a65bdb','#c31942'],orb:['#83eaff','#ffd65c'],blades:['#d1d8e5','#ba53ff']};
@@ -383,6 +431,7 @@ if(G.t>G.sw){G.sw+=70;say('Une nuée approche !');const a=Math.random()*6.283;fo
 const bs=BS[G.bi];if(bs&&G.t>=bs[0]){G.bi++;say('Un boss approche !');for(let i=0;i<(bs[2]||1);i++)spawn(bs[1]=='fin'?LV[S.map|0].f:bs[1])}
 /* armes */
 gridBuild();
+pulseAlliances40();if(st!=='play')return;
 const fire=(id,cd)=>{p.tm[id]=(p.tm[id]||0)-dt;if(p.tm[id]<=0){p.tm[id]=cd*p.cd*(p.hp<p.mh*.4?Math.max(.55,1-.07*(p.ps.fur||0)):1);return 1}};
 for(const id in p.w){const L=p.w[id];
 if(id=='dag'&&fire(id,Math.max(.3,1-.1*L))){const t=near(p.x,p.y,220);if(t){const n=1+(L>=2)+(L>=4),a=Math.atan2(t.y-p.y,t.x-p.x);for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.2;PR.push({x:p.x,y:p.y,vx:Math.cos(b)*260,vy:Math.sin(b)*260,d:(7+3*L)*p.dm,pi:1+(L>=3)+(L>=5),t:1.1,h:[],a:b,kind:'dag',id,L})}snd(700,.08,'triangle',.03,-300)}else p.tm[id]=.1}

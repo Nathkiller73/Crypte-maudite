@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V70</title><meta name="crypte-version" content="70"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V71</title><meta name="crypte-version" content="71"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -129,7 +129,7 @@ async function refreshVersion22(){
  }catch{info.textContent='Impossible de vérifier la version en ligne. Réessaie dans un instant.'}
  finally{button.disabled=false}
 }
-function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Démarche du Nécromancien ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button id='updateGame' class='b update-access' onclick='refreshVersion22()' aria-describedby='updateStatus'><span aria-hidden='true'>↻</span> Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button>`)}
+function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Démarche de Mara ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button id='updateGame' class='b update-access' onclick='refreshVersion22()' aria-describedby='updateStatus'><span aria-hidden='true'>↻</span> Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button>`)}
 function por(){let h=`<h2>Portail</h2><div class=sub>Carte</div>`;MP.forEach((n,i)=>{const ok=S.best>=i*300;h+=`<button class='b${(S.map|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.map=${i};sv();por()'>${ok?n:'🔒 '+n+' ('+fmt(i*300)+')'}</button>`});h+=`<div class=sub>Difficulté</div>`;DF.forEach((d,i)=>{const ok=i<=(S.dif|0);h+=`<button class='b${(S.df|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.df=${i};sv();por()'>${ok?d[0]+' · or ×'+d[2]:'🔒 '+d[0]}</button>`});show(h+`<div class=sub>Gagne une partie pour débloquer la difficulté suivante</div><button class='b s' onclick='menu()'>← Retour</button>`)}
 function gri(){let h=`<h2>Grimoire</h2><div class=sub>Arme niveau 5 → évolution légendaire au prochain choix</div>`;for(const k in EV){const d=S.dv&&S.dv[k];h+=`<div class='row ${d?'legend29':''}' ${d?`style="--legend:${color28(k,6)}"`:''}><div><b>${d?EV[k][1]:'???'}</b><br><small>${WP[k][0]} niv. 5 → niveau 6</small></div></div>`}show(h+`<button class='b' onclick='alliancesBook40()'>✦ Répertoire des symbioses</button><button class='b s' onclick='menu()'>← Retour</button>`)}
 function alliancesBook40(){
@@ -372,7 +372,7 @@ function forgeXP64(k){return Math.max(0,classXP42(k)-Math.max(0,Math.floor(Numbe
 function forgePrice64(base,l){return Math.round(base*Math.pow(1.45,l))}
 function shop(k=S.sel){if(!Object.hasOwn(CH,k))k='kn';
  const xp=forgeXP64(k),u=forgeTotal64(k),total=classXP42(k);
- let h=`<h2>Forge</h2><div class=sub>${CH[k].n} · ${CH[k].t} · Rang ${classRank42(k)}</div><div class=gd>✦ ${xp} XP disponibles</div><div class=sub>Choisis un héros. Joue-le pour gagner son XP de Forge.<br>L’XP dépensée ici ne baisse pas ton rang (${total} XP cumulés).</div><div class=row style="gap:6px;flex-wrap:wrap">${Object.keys(CH).map(id=>`<button class=b2 ${id===k?'disabled':''} onclick="shop('${id}')">${CH[id].t}</button>`).join('')}</div>`;
+ let h=`<h2>Forge</h2><div class="row"><img data-hero-portrait="${k}" src="${heroIcon48(k)}" alt=""><div>${CH[k].n} · ${CH[k].t} · Rang ${classRank42(k)}</div></div><div class=gd>✦ ${xp} XP disponibles</div><div class=sub>Choisis un héros. Joue-le pour gagner son XP de Forge.<br>L’XP dépensée ici ne baisse pas ton rang (${total} XP cumulés).</div><div class=row style="gap:6px;flex-wrap:wrap">${Object.keys(CH).map(id=>`<button class=b2 ${id===k?'disabled':''} onclick="shop('${id}')">${CH[id].t}</button>`).join('')}</div>`;
  if(UP.some(([id,,,max])=>forgeLegacy64(id,max)>0))h+='<div class=sub>Les anciens bonus achetés avec de l’or sont conservés pour tous les héros.</div>';
  UP.forEach(([id,n,desc,max,base],i)=>{const l=u[id],legacy=forgeLegacy64(id,max),local=forgeLocal64(k,id,max),price=forgePrice64(base,local),full=l>=max;h+=`<div class=row><div><b>${n}</b> <small>${l}/${max}</small><br><small>${desc}${legacy?' · '+legacy+' acquis avant la mise à jour':''}</small></div><button class=b2 ${full||xp<price?'disabled':''} onclick="buy(${i},'${k}')">${full?'MAX':price+' XP'}</button></div>`});
  show(h+`<button class="b s" onclick="menu()">← Retour</button>`,1)
@@ -429,7 +429,7 @@ const left=Math.max(0,Math.ceil((p.ultNext||0)-G.t)),label=left?'Recharge : '+le
 if(b.dataset.state===key)return;b.dataset.state=key;b.dataset.ready=!left&&p.ultArmed?'1':'0';b.innerHTML='<span>'+u[1]+' '+u[0]+'<small>'+label+'</small></span>'}
 function chr(){let h=`<h2>Personnages</h2><div class=sub>Toutes les classes sont libres. Joue une classe pour gagner son XP.<br>Ton ultime se déclenche automatiquement à 10 % de vie ou moins, s’il est prêt.</div>`;
  for(const k in CH){const c=CH[k],rank=classRank42(k),next=CLASS_STEPS42[rank],u=ULT41[k];
-  h+=`<div class=row><img src="${heroIcon48(k)}"><div style="flex:1"><b>${c.n}</b> <small>${c.t} · Rang ${rank}</small><br><small>${c.d}</small><br><small>Arsenal : ${classWeapons54(k).map(w=>WP[w][0]).join(' · ')}</small><br><small>${u[1]} ${u[0]} · ${u[3]}</small><br><small>${next==null?'Maîtrise maximale':classXP42(k)+' / '+next+' XP'}</small><br><small>${rank>=3?'Maîtrise : ':'Au rang 3 : '}${CLASS_PERKS42[k]}</small><br><small>${rank>=2?'Recharge d’ultime réduite avec le rang':'Au rang 2 : recharge d’ultime réduite'}</small></div><button class=b2 ${S.sel===k?'disabled':''} onclick="pc('${k}')">${S.sel===k?'Choisi':'Choisir'}</button></div>`;
+  h+=`<div class=row><img data-hero-portrait="${k}" src="${heroIcon48(k)}" alt=""><div style="flex:1"><b>${c.n}</b> <small>${c.t} · Rang ${rank}</small><br><small>${c.d}</small><br><small>Arsenal : ${classWeapons54(k).map(w=>WP[w][0]).join(' · ')}</small><br><small>${u[1]} ${u[0]} · ${u[3]}</small><br><small>${next==null?'Maîtrise maximale':classXP42(k)+' / '+next+' XP'}</small><br><small>${rank>=3?'Maîtrise : ':'Au rang 3 : '}${CLASS_PERKS42[k]}</small><br><small>${rank>=2?'Recharge d’ultime réduite avec le rang':'Au rang 2 : recharge d’ultime réduite'}</small></div><button class=b2 ${S.sel===k?'disabled':''} onclick="pc('${k}')">${S.sel===k?'Choisi':'Choisir'}</button></div>`;
  }
  show(h+`<button class="b s" onclick="menu()">← Retour</button>`,1)
 }
@@ -781,10 +781,17 @@ function knightDraw56(g,q,now){
 }
 const ROGUE68=new Image();ROGUE68.decoding='async';ROGUE68.src='assets/rogue68/rogue-walk.webp';
 const MAGE70=new Image();MAGE70.decoding='async';MAGE70.src='assets/mage70/mage-walk.webp';
-const HERO_WALK70={rg:[ROGUE68,1.08],mg:[MAGE70,1.08]};
+const MARA71=new Image();MARA71.decoding='async';MARA71.src='assets/mara71/mara-walk.webp';
+const HERO_WALK70={rg:[ROGUE68,1.08],mg:[MAGE70,1.08],pa:[MARA71,1.08]};
+function readyHeroAtlas71(im){return im?.naturalWidth===672&&im?.naturalHeight===768}
+for(const [k,[im]] of Object.entries(HERO_WALK70)){im.addEventListener('load',()=>{
+ if(!readyHeroAtlas71(im))return;
+ for(const el of document.querySelectorAll('img[data-hero-portrait="'+k+'"]'))el.src=heroIcon48(k);
+})}
+
 function heroSprite70(g,q,k,now){
  const [im,sc]=HERO_WALK70[k]||[];
- if(im?.naturalWidth!==672||im?.naturalHeight!==768)return false;
+ if(!readyHeroAtlas71(im))return false;
  const d=q.knDir56??0,prev=q.knPrev56??d;
  const f=q.heroMoving48?1+Math.min(5,Math.floor(((q.heroDist48||0)%HERO48_WALK_DIST)*6/HERO48_WALK_DIST)):0;
  const mix=smoothHero50((now-(q.knTurn56??now))/.12),blit=dir=>g.drawImage(im,f*96,dir*96,96,96,-48*sc,18-79*sc,96*sc,96*sc);
@@ -804,7 +811,7 @@ function blitHero48(g,k,frame,x0,y0,scale){const im=heroAtlas48[k];
  if(im?.naturalWidth!==HERO48_W*HERO48_COL||im?.naturalHeight!==HERO48_H*4)return false;
  frame=Math.max(0,Math.min(22,frame|0));g.drawImage(im,(frame%HERO48_COL)*HERO48_W,Math.floor(frame/HERO48_COL)*HERO48_H,HERO48_W,HERO48_H,x0-72*scale,y0-144*scale,HERO48_W*scale,HERO48_H*scale);return true;
 }
-function heroIcon48(k){if(k==='kn'&&knightReady56()){if(!heroIcons48.kn56){const cv=document.createElement('canvas');cv.width=90;cv.height=102;knightBlit56(cv.getContext('2d'),0,0,45,91,1.29);heroIcons48.kn56=cv.toDataURL();}return heroIcons48.kn56;}if(heroIcons48[k])return heroIcons48[k];const cv=document.createElement('canvas');cv.width=90;cv.height=102;
+function heroIcon48(k){if(k==='kn'&&knightReady56()){if(!heroIcons48.kn56){const cv=document.createElement('canvas');cv.width=90;cv.height=102;knightBlit56(cv.getContext('2d'),0,0,45,91,1.29);heroIcons48.kn56=cv.toDataURL();}return heroIcons48.kn56;}const [art]=HERO_WALK70[k]||[];if(readyHeroAtlas71(art)){const key='pixel71:'+k;if(!heroIcons48[key]){const cv=document.createElement('canvas'),sc=1.29;cv.width=90;cv.height=102;cv.getContext('2d').drawImage(art,0,0,96,96,45-48*sc,91-79*sc,96*sc,96*sc);heroIcons48[key]=cv.toDataURL();}return heroIcons48[key];}if(heroIcons48[k])return heroIcons48[k];const cv=document.createElement('canvas');cv.width=90;cv.height=102;
  if(!blitHero48(cv.getContext('2d'),k,0,45,95,.64))return SP[k][0].toDataURL();
  return heroIcons48[k]=cv.toDataURL();
 }
@@ -846,7 +853,8 @@ gridBuild();
 pulseAlliances40();if(st!=='play')return;tickFields55();if(st!=='play')return;
 const fire=(id,cd)=>{p.tm[id]=(p.tm[id]||0)-dt;if(p.tm[id]<=0){p.tm[id]=cd*p.cd*(p.hp<p.mh*.4?Math.max(.55,1-.07*(p.ps.fur||0)):1);return 1}};
 for(const id in p.w){const L=p.w[id];if(CLASS_SKILLS55[id]){castClassSkill55(id,L,fire);continue}
-if(id=='dag'&&fire(id,Math.max(.3,1-.1*L))){const t=near(p.x,p.y,220);if(t){cueHero48(id);const n=1+(L>=2)+(L>=4),a=Math.atan2(t.y-p.y,t.x-p.x);for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.2;PR.push({x:p.x,y:p.y,vx:Math.cos(b)*260,vy:Math.sin(b)*260,d:(7+3*L)*p.dm,pi:1+(L>=3)+(L>=5),t:1.1,h:[],a:b,kind:'dag',id,L})}snd(700,.08,'triangle',.03,-300)}else p.tm[id]=.1}
+const rogueStart71=id==='dag'&&L===1&&p.classId==='rg';
+if(id=='dag'&&fire(id,rogueStart71?.72:Math.max(.3,1-.1*L))){const t=near(p.x,p.y,220);if(t){cueHero48(id);const n=1+(L>=2)+(L>=4),a=Math.atan2(t.y-p.y,t.x-p.x);for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.2;PR.push({x:p.x,y:p.y,vx:Math.cos(b)*260,vy:Math.sin(b)*260,d:(rogueStart71?14:7+3*L)*p.dm,pi:1+(L>=3)+(L>=5),t:1.1,h:[],a:b,kind:'dag',id,L})}snd(700,.08,'triangle',.03,-300)}else p.tm[id]=.1}
 if(id=='fou'&&fire(id,1.7-.15*L)){cueHero48(id);const brute=(p.classId||S.sel)==='kn',early=brute?Math.max(0,3-L):0,swordDamage=(14+6*L+(brute?6+4*early:0))*p.dm,w=42+6*L+(brute?8+4*early:0),hh=24+2*L+(brute?10:0),target=near(p.x,p.y,Math.hypot(w*1.3,hh)+40),a=target?Math.atan2(target.y-p.y,target.x-p.x):(p.fx<0?Math.PI:0);for(const angle of L>=3?[a,a+Math.PI]:[a]){const dx=Math.cos(angle),dy=Math.sin(angle),cx=p.x+dx*w*.6,cy=p.y+dy*w*.6;FX.push({k:'sl',x:p.x,y:p.y,d:1,a:angle,t:.28,dur:.28,w,hh,leg:L>=6,id,L});for(const e of around(cx,cy,Math.hypot(w*.7,hh)+40)){if(e.dead)continue;const ex=e.x-cx,ey=e.y-cy;if(Math.abs(ex*dx+ey*dy)<w*.7+e.r&&Math.abs(-ex*dy+ey*dx)<hh+e.r)hit(e,swordDamage,brute?195:130)}}snd(220,.12,'sawtooth',.04,-100)}
 if(id=='orb'){p.oa+=dt*(2.6+.3*L);const n=1+L;for(let i=0;i<n;i++){const a=p.oa+i*6.283/n,ox_=p.x+Math.cos(a)*52,oy_=p.y+Math.sin(a)*52;for(const e of around(ox_,oy_,48))if(!e.dead&&e.ot<=0&&(e.x-ox_)**2+(e.y-oy_)**2<(e.r+8)**2){e.ot=.3;cueHero48(id);hit(e,(6+2.5*L)*p.dm,60)}}}
 if(id=='fdr'&&fire(id,2.5-.22*L)){let c=around(p.x,p.y,170).filter(e=>!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<170**2);if(c.length){cueHero48(id);for(let i=0;i<1+L&&c.length;i++){const e=c.splice(Math.random()*c.length|0,1)[0],ex=e.x,ey=e.y;FX.push({k:'bt',x:ex,y:ey,t:.48,r:24,id,L});for(const o of around(ex,ey,64))if(!o.dead&&(o.x-ex)**2+(o.y-ey)**2<(24+o.r)**2)hit(o,(22+9*L)*p.dm,40)}snd(900,.25,'sawtooth',.05,-700)}else p.tm[id]=.2}

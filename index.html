@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V84</title><meta name="crypte-version" content="84"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V85</title><meta name="crypte-version" content="85"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -781,22 +781,22 @@ function knightDraw56(g,q,now){
 }
 const ROGUE68=new Image();ROGUE68.decoding='async';ROGUE68.src='assets/rogue68/rogue-walk.webp';
 const MAGE70=new Image();MAGE70.decoding='async';MAGE70.src='assets/mage70/mage-walk.webp';
-const MARA71=new Image();MARA71.decoding='async';MARA71.src='assets/mara71/mara-walk.webp';
+const MARA85=new Image();MARA85.decoding='async';MARA85.src='assets/mara85/mara-walk.webp';
 const PYRO73=new Image();PYRO73.decoding='async';PYRO73.src='assets/pyro73/pyromancer-walk.webp';
 const RANGER74=new Image();RANGER74.decoding='async';RANGER74.src='assets/ranger74/ranger-walk.webp';
-const HERO_WALK70={rg:[ROGUE68,1.08],mg:[MAGE70,1.08],pa:[MARA71,1.08],py:[PYRO73,1.08],rd:[RANGER74,1.08]};
-function readyHeroAtlas71(im){return im?.naturalWidth===672&&im?.naturalHeight===768}
+const HERO_WALK70={rg:[ROGUE68,1.08],mg:[MAGE70,1.08],pa:[MARA85,.86,112,94],py:[PYRO73,1.08],rd:[RANGER74,1.08]};
+function readyHeroAtlas71(im){const cell=im===MARA85?112:96;return im?.naturalWidth===cell*7&&im?.naturalHeight===cell*8}
 for(const [k,[im]] of Object.entries(HERO_WALK70)){im.addEventListener('load',()=>{
  if(!readyHeroAtlas71(im))return;
  for(const el of document.querySelectorAll('img[data-hero-portrait="'+k+'"]'))el.src=heroIcon48(k);
 })}
 
 function heroSprite70(g,q,k,now){
- const [im,sc]=HERO_WALK70[k]||[];
+ const [im,sc,cell=96,sole=79]=HERO_WALK70[k]||[];
  if(!readyHeroAtlas71(im))return false;
  const d=q.knDir56??0,prev=q.knPrev56??d;
  const f=q.heroMoving48?1+Math.min(5,Math.floor(((q.heroDist48||0)%HERO48_WALK_DIST)*6/HERO48_WALK_DIST)):0;
- const mix=smoothHero50((now-(q.knTurn56??now))/.12),blit=dir=>g.drawImage(im,f*96,dir*96,96,96,-48*sc,18-79*sc,96*sc,96*sc);
+ const mix=smoothHero50((now-(q.knTurn56??now))/.12),blit=dir=>g.drawImage(im,f*cell,dir*cell,cell,cell,-cell*sc/2,18-sole*sc,cell*sc,cell*sc);
  if(prev!==d&&mix<1){g.save();g.globalAlpha*=1-mix;blit(prev);g.restore();g.save();g.globalAlpha*=mix;blit(d);g.restore();}
  else blit(d);
  return true;
@@ -813,7 +813,7 @@ function blitHero48(g,k,frame,x0,y0,scale){const im=heroAtlas48[k];
  if(im?.naturalWidth!==HERO48_W*HERO48_COL||im?.naturalHeight!==HERO48_H*4)return false;
  frame=Math.max(0,Math.min(22,frame|0));g.drawImage(im,(frame%HERO48_COL)*HERO48_W,Math.floor(frame/HERO48_COL)*HERO48_H,HERO48_W,HERO48_H,x0-72*scale,y0-144*scale,HERO48_W*scale,HERO48_H*scale);return true;
 }
-function heroIcon48(k){if(k==='kn'&&knightReady56()){if(!heroIcons48.kn56){const cv=document.createElement('canvas');cv.width=90;cv.height=102;knightBlit56(cv.getContext('2d'),0,0,45,91,1.29);heroIcons48.kn56=cv.toDataURL();}return heroIcons48.kn56;}const [art]=HERO_WALK70[k]||[];if(readyHeroAtlas71(art)){const key='pixel71:'+k;if(!heroIcons48[key]){const cv=document.createElement('canvas'),sc=1.29;cv.width=90;cv.height=102;cv.getContext('2d').drawImage(art,0,0,96,96,45-48*sc,91-79*sc,96*sc,96*sc);heroIcons48[key]=cv.toDataURL();}return heroIcons48[key];}if(heroIcons48[k])return heroIcons48[k];const cv=document.createElement('canvas');cv.width=90;cv.height=102;
+function heroIcon48(k){if(k==='kn'&&knightReady56()){if(!heroIcons48.kn56){const cv=document.createElement('canvas');cv.width=90;cv.height=102;knightBlit56(cv.getContext('2d'),0,0,45,91,1.29);heroIcons48.kn56=cv.toDataURL();}return heroIcons48.kn56;}const [art,,cell=96,sole=79]=HERO_WALK70[k]||[];if(readyHeroAtlas71(art)){const key='pixel85:'+k;if(!heroIcons48[key]){const cv=document.createElement('canvas'),sc=k==='pa'?1.03:1.29;cv.width=90;cv.height=102;cv.getContext('2d').drawImage(art,0,0,cell,cell,45-cell*sc/2,91-sole*sc,cell*sc,cell*sc);heroIcons48[key]=cv.toDataURL();}return heroIcons48[key];}if(heroIcons48[k])return heroIcons48[k];const cv=document.createElement('canvas');cv.width=90;cv.height=102;
  if(!blitHero48(cv.getContext('2d'),k,0,45,95,.64))return SP[k][0].toDataURL();
  return heroIcons48[k]=cv.toDataURL();
 }

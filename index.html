@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V89</title><meta name="crypte-version" content="89"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V90</title><meta name="crypte-version" content="90"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -826,7 +826,38 @@ function heroFace50(q,now){const b=q.heroFaceTo50??1,a=q.heroFaceFrom50??b;
 function setHeroSide50(q,side,now){if((q.heroFaceTo50??1)===side)return;
  q.heroFaceFrom50=heroFace50(q,now);q.heroFaceTo50=side;q.heroTurn50=now;
 }
+
+// PixelLab: pose timing follows the actual attack, not the walking heading.
+const ATK90={
+ kn:{src:'assets/combat90/knight.webp',w:92,h:92,sc:1.15,sole:77,beat:[4,3,5,4,4,4,5,4]},
+ rd:{src:'assets/combat90/ranger.webp',w:88,h:88,sc:1.08,sole:74,beat:[5,5,5,5,5,5,5,5]}
+};
+const ATK90_LEAD=.12, ATK90_TAIL=.20;
+for(const a of Object.values(ATK90)){a.im=new Image();a.im.decoding='async';a.im.src=a.src}
+function atkReady90(a){return a&&a.im.naturalWidth===9*a.w&&a.im.naturalHeight===8*a.h}
+function stageAtk90(k,angle,run){
+ const a=ATK90[k];
+ if((p.classId||S.sel)!==k||!atkReady90(a)){run();return}
+ // Only presentation wind-up is added; the original cooldown and effect stay intact.
+ const d=knightDir56(Math.cos(angle),Math.sin(angle));
+ p.atk90={k,d,start:G.t,at:G.t+ATK90_LEAD,run};
+}
+function tickAtk90(){
+ const q=p.atk90;
+ if(q?.run&&G.t>=q.at){const run=q.run;q.run=null;q.at=G.t;run()}
+}
+function drawAtk90(g,k,p,now){
+ const q=p.atk90,a=ATK90[k];
+ if(q?.k!==k||!atkReady90(a)||now<q.start||now>=q.at+ATK90_TAIL)return false;
+ const beat=a.beat[q.d],frame=q.run
+  ? Math.min(beat-1,Math.floor((now-q.start)*beat/ATK90_LEAD))
+  : Math.min(8,beat+Math.floor((now-q.at)*(9-beat)/ATK90_TAIL));
+ g.drawImage(a.im,frame*a.w,q.d*a.h,a.w,a.h,-a.w*a.sc/2,18-a.sole*a.sc,a.w*a.sc,a.h*a.sc);
+ return true;
+}
+
 function drawHero50(g,k,n,q,now,fallback){
+ if(drawAtk90(g,k,q,now))return;
  if(k==='kn'&&knightDraw56(g,q,now))return;
  if(heroSprite70(g,q,k,now))return;
  const step=Math.PI*2*(q.heroDist48||0)/HERO48_WALK_DIST;
@@ -891,16 +922,16 @@ if(G.t>G.sw){G.sw+=70;say('Une nuée approche !');const a=Math.random()*6.283;fo
 const bs=BS[G.bi];if(bs&&G.t>=bs[0]){G.bi++;say('Un boss approche !');for(let i=0;i<(bs[2]||1);i++)spawn(bs[1]=='fin'?LV[S.map|0].f:bs[1])}
 /* armes */
 gridBuild();
-pulseAlliances40();if(st!=='play')return;tickFields55();if(st!=='play')return;contactAttack83(dt);if(st!=='play')return;
+pulseAlliances40();if(st!=='play')return;tickFields55();if(st!=='play')return;contactAttack83(dt);if(st!=='play')return;tickAtk90();if(st!=='play')return;
 const fire=(id,cd)=>{p.tm[id]=(p.tm[id]||0)-dt;if(p.tm[id]<=0){p.tm[id]=cd*p.cd*(p.hp<p.mh*.4?Math.max(.55,1-.07*(p.ps.fur||0)):1);return 1}};
 for(const id in p.w){const L=p.w[id];if(CLASS_SKILLS55[id]){castClassSkill55(id,L,fire);continue}
 const rogueStart71=id==='dag'&&L===1&&p.classId==='rg';
 if(id=='dag'&&fire(id,rogueStart71?.72:Math.max(.3,1-.1*L))){const t=near(p.x,p.y,220);if(t){cueHero48(id);const n=1+(L>=2)+(L>=4),a=Math.atan2(t.y-p.y,t.x-p.x);for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.2;PR.push({x:p.x,y:p.y,vx:Math.cos(b)*260,vy:Math.sin(b)*260,d:(rogueStart71?14:7+3*L)*p.dm,pi:1+(L>=3)+(L>=5),t:1.1,h:[],a:b,kind:'dag',id,L})}snd(700,.08,'triangle',.03,-300)}else p.tm[id]=.1}
-if(id=='fou'&&fire(id,1.7-.15*L)){cueHero48(id);const brute=(p.classId||S.sel)==='kn',early=brute?Math.max(0,3-L):0,swordDamage=(14+6*L+(brute?6+4*early:0))*p.dm,w=42+6*L+(brute?8+4*early:0),hh=24+2*L+(brute?10:0),target=near(p.x,p.y,Math.hypot(w*1.3,hh)+40),a=target?Math.atan2(target.y-p.y,target.x-p.x):(p.fx<0?Math.PI:0);for(const angle of L>=3?[a,a+Math.PI]:[a]){const dx=Math.cos(angle),dy=Math.sin(angle),cx=p.x+dx*w*.6,cy=p.y+dy*w*.6;FX.push({k:'sl',x:p.x,y:p.y,d:1,a:angle,t:.28,dur:.28,w,hh,leg:L>=6,id,L});for(const e of around(cx,cy,Math.hypot(w*.7,hh)+40)){if(e.dead)continue;const ex=e.x-cx,ey=e.y-cy;if(Math.abs(ex*dx+ey*dy)<w*.7+e.r&&Math.abs(-ex*dy+ey*dx)<hh+e.r)hit(e,swordDamage,brute?195:130)}}snd(220,.12,'sawtooth',.04,-100)}
+if(id=='fou'&&fire(id,1.7-.15*L)){cueHero48(id);const brute=(p.classId||S.sel)==='kn',early=brute?Math.max(0,3-L):0,swordDamage=(14+6*L+(brute?6+4*early:0))*p.dm,w=42+6*L+(brute?8+4*early:0),hh=24+2*L+(brute?10:0),target=near(p.x,p.y,Math.hypot(w*1.3,hh)+40),a=target?Math.atan2(target.y-p.y,target.x-p.x):(p.fx<0?Math.PI:0);stageAtk90('kn',a,()=>{for(const angle of L>=3?[a,a+Math.PI]:[a]){const dx=Math.cos(angle),dy=Math.sin(angle),cx=p.x+dx*w*.6,cy=p.y+dy*w*.6;FX.push({k:'sl',x:p.x,y:p.y,d:1,a:angle,t:.28,dur:.28,w,hh,leg:L>=6,id,L});for(const e of around(cx,cy,Math.hypot(w*.7,hh)+40)){if(e.dead)continue;const ex=e.x-cx,ey=e.y-cy;if(Math.abs(ex*dx+ey*dy)<w*.7+e.r&&Math.abs(-ex*dy+ey*dx)<hh+e.r)hit(e,swordDamage,brute?195:130)}}snd(220,.12,'sawtooth',.04,-100)})}
 if(id=='orb'){p.oa+=dt*(2.6+.3*L);const n=1+L;for(let i=0;i<n;i++){const a=p.oa+i*6.283/n,ox_=p.x+Math.cos(a)*52,oy_=p.y+Math.sin(a)*52;for(const e of around(ox_,oy_,48))if(!e.dead&&e.ot<=0&&(e.x-ox_)**2+(e.y-oy_)**2<(e.r+8)**2){e.ot=.3;cueHero48(id);hit(e,(6+2.5*L)*p.dm,60)}}}
 if(id=='fdr'&&fire(id,2.5-.22*L)){let c=around(p.x,p.y,170).filter(e=>!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<170**2);if(c.length){cueHero48(id);for(let i=0;i<1+L&&c.length;i++){const e=c.splice(Math.random()*c.length|0,1)[0],ex=e.x,ey=e.y;FX.push({k:'bt',x:ex,y:ey,t:.48,r:24,id,L});for(const o of around(ex,ey,64))if(!o.dead&&(o.x-ex)**2+(o.y-ey)**2<(24+o.r)**2)hit(o,(22+9*L)*p.dm,40)}snd(900,.25,'sawtooth',.05,-700)}else p.tm[id]=.2}
 if(id=='bou'&&fire(id,1.8-.15*Math.min(L,5))){const t=near(p.x,p.y,230);if(t){cueHero48(id);const n=L>=6?3:1,a=Math.atan2(t.y-p.y,t.x-p.x);for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.35;PR.push({x:p.x,y:p.y,vx:Math.cos(b)*170,vy:Math.sin(b)*170,d:(12+5*L)*p.dm,pi:1,t:1.3,h:[],a:b,fb:1,L,id})}snd(200,.2,'sawtooth',.04,100)}else p.tm[id]=.1}
-if(id=='arc'&&fire(id,Math.max(.35,1.1-.1*L-((p.classId||S.sel)==='rd'&&L<=2?.14:0)))){const t=near(p.x,p.y,260);if(t){cueHero48(id);const n=2+((p.classId||S.sel)==='rd'&&L<=2?1:0)+(L>=3)+(L>=5)+(L>=6)*3,a=Math.atan2(t.y-p.y,t.x-p.x);for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.14;PR.push({x:p.x,y:p.y,vx:Math.cos(b)*330,vy:Math.sin(b)*330,d:(6+2.5*L)*p.dm,pi:2+(L>=4),t:1.1,h:[],a:b,kind:'arc',id,L})}snd(500,.07,'triangle',.03,-200)}else p.tm[id]=.1}
+if(id=='arc'&&fire(id,Math.max(.35,1.1-.1*L-((p.classId||S.sel)==='rd'&&L<=2?.14:0)))){const t=near(p.x,p.y,260);if(t){cueHero48(id);const n=2+((p.classId||S.sel)==='rd'&&L<=2?1:0)+(L>=3)+(L>=5)+(L>=6)*3,a=Math.atan2(t.y-p.y,t.x-p.x);stageAtk90('rd',a,()=>{for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.14;PR.push({x:p.x,y:p.y,vx:Math.cos(b)*330,vy:Math.sin(b)*330,d:(6+2.5*L)*p.dm,pi:2+(L>=4),t:1.1,h:[],a:b,kind:'arc',id,L})}snd(500,.07,'triangle',.03,-200)})}else p.tm[id]=.1}
 if(id=='gla'&&fire(id,3.2-.3*Math.min(L,5))){const r=70+14*L;FX.push({k:'ic',x:p.x,y:p.y,t:.65,r,id,L});for(const e of around(p.x,p.y,r+40))if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(r+e.r)**2){hit(e,(10+4*L)*p.dm,100);e.sl=2.5}snd(800,.3,'sine',.05,-500)}
 if(id==='lan'&&fire(id,1.65-.14*L)){const t=near(p.x,p.y,260);if(t){const a=Math.atan2(t.y-p.y,t.x-p.x);PR.push({x:p.x,y:p.y,vx:Math.cos(a)*360,vy:Math.sin(a)*360,d:(15+6*L)*p.dm,pi:2+L,t:.95,h:[],a,kind:'arc',id,L})}else p.tm[id]=.15}
 if(id==='ham'&&fire(id,2.6-.2*L)){const t=near(p.x,p.y,100);if(t){const r=26+6*L;FX.push({k:'ex',x:t.x,y:t.y,r,t:.3,id,L});for(const e of around(t.x,t.y,r+40))if(!e.dead&&Math.hypot(e.x-t.x,e.y-t.y)<r+e.r)hit(e,(25+10*L)*p.dm,190)}else p.tm[id]=.15}

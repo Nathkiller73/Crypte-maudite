@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V81</title><meta name="crypte-version" content="81"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V82</title><meta name="crypte-version" content="82"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -1031,7 +1031,8 @@ const MOB_ATLASES75={bat:{src:'assets/bat75/bat-flight.webp',w:104,h:64,frames:9
  gob:{src:'assets/goblin78/goblin-walk.webp',w:96,h:96,frames:7,dirs:8,stride:48,span:56,anchor:[48,79],alt:-18},
  spd:{src:'assets/spider79/spider-walk.webp',w:104,h:104,frames:10,dirs:8,stride:31,span:69,anchor:[52,52],alt:-4},
  ent:{src:'assets/ent80/ent-walk.webp',w:104,h:104,frames:7,dirs:8,stride:40,span:62,anchor:[52,88],alt:-18},
- imp:{src:'assets/imp81/imp-walk.webp',w:96,h:96,frames:7,dirs:8,stride:42,span:51,anchor:[48,77],alt:-18}};
+ imp:{src:'assets/imp81/imp-walk.webp',w:96,h:96,frames:7,dirs:8,stride:42,span:51,anchor:[48,77],alt:-18},
+ hnd:{src:'assets/hound82/hound-walk.webp',w:96,h:96,frames:7,dirs:8,stride:42,span:60,anchor:[48,75],alt:-4}};
 for(const m of Object.values(MOB_ATLASES75)){m.im=new Image();m.im.decoding='async';m.im.src=m.src}
 function mobAtlasReady75(e){const a=MOB_ATLASES75[e.t];return a&&a.im.naturalWidth===a.w*a.frames&&a.im.naturalHeight===a.h*a.dirs?a:null}
 function mobHeading75(e,vx,vy,dt){

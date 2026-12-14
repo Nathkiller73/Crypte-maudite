@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V96</title><meta name="crypte-version" content="96"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V97</title><meta name="crypte-version" content="97"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -129,7 +129,7 @@ async function refreshVersion22(){
  }catch{info.textContent='Impossible de vérifier la version en ligne. Réessaie dans un instant.'}
  finally{button.disabled=false}
 }
-function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Balayage du Mage ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button id='updateGame' class='b update-access' onclick='refreshVersion22()' aria-describedby='updateStatus'><span aria-hidden='true'>↻</span> Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button>`)}
+function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Arsenal du Chevalier ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button id='updateGame' class='b update-access' onclick='refreshVersion22()' aria-describedby='updateStatus'><span aria-hidden='true'>↻</span> Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button>`)}
 function por(){let h=`<h2>Portail</h2><div class=sub>Carte</div>`;MP.forEach((n,i)=>{const ok=S.best>=i*300;h+=`<button class='b${(S.map|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.map=${i};sv();por()'>${ok?n:'🔒 '+n+' ('+fmt(i*300)+')'}</button>`});h+=`<div class=sub>Difficulté</div>`;DF.forEach((d,i)=>{const ok=i<=(S.dif|0);h+=`<button class='b${(S.df|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.df=${i};sv();por()'>${ok?d[0]+' · or ×'+d[2]:'🔒 '+d[0]}</button>`});show(h+`<div class=sub>Gagne une partie pour débloquer la difficulté suivante</div><button class='b s' onclick='menu()'>← Retour</button>`)}
 function gri(){let h=`<h2>Grimoire</h2><div class=sub>Arme niveau 5 → évolution légendaire au prochain choix</div>`;for(const k in EV){const d=S.dv&&S.dv[k];h+=`<div class='row ${d?'legend29':''}' ${d?`style="--legend:${color28(k,6)}"`:''}><div><b>${d?EV[k][1]:'???'}</b><br><small>${WP[k][0]} niv. 5 → niveau 6</small></div></div>`}show(h+`<button class='b' onclick='alliancesBook40()'>✦ Répertoire des symbioses</button><button class='b s' onclick='menu()'>← Retour</button>`)}
 function alliancesBook40(){
@@ -647,15 +647,25 @@ function pulseClassAlliance55(f){
  const cx=reach?enemy.x:p.x,cy=reach?enemy.y:p.y;queueField55(skill,6,cx,cy,spec,[f.a,f.b]);
  p.next40??={};p.next40[f.key]=G.t+spec[4];return true;
 }
+const FORGE97=new Image();FORGE97.decoding='async';FORGE97.src='assets/forge97/rivet-sillon.webp';
+function forgeFx97(kind,px,py,a,progress,r,leg,ctx=x){
+ if(FORGE97.naturalWidth!==1536||FORGE97.naturalHeight!==1024)return false;
+ const i=Math.max(0,Math.min(15,Math.floor(progress*16))), row=kind*4+(leg?2:0)+(i>>3);
+ ctx.save();ctx.translate(px,py);ctx.rotate(a);
+ if(kind===0){const w=r*192/52;ctx.drawImage(FORGE97,(i%8)*192,row*128,192,128,-w/2,-w/3,w,w*2/3)}
+ else{ctx.drawImage(FORGE97,(i%8)*192+20,row*128+30,152,68,-.08*r,-.23*r,1.16*r,.46*r)}
+ ctx.restore();return true;
+}
 function drawClassFields55(X,Y,on,t){
  if(!G.fields55?.length)return;
  for(const q of G.fields55){if(!on(q.x,q.y))continue;
   const cfg=CLASS_SKILLS55[q.id],color=color28(q.id,q.L),hot=t-q.last<.24,warm=t<q.start,px=X(q.x),py=Y(q.y)+10;
   x.save();x.globalAlpha=warm?.49:hot?.85:.57;x.fillStyle=color+'25';x.strokeStyle=color;x.lineWidth=hot?2.45:1.25;
   x.beginPath();x.ellipse(px,py,q.r,q.r*.42,0,0,Math.PI*2);x.fill();x.stroke();
-  if(q.id==='pillar55'&&hot){x.beginPath();x.moveTo(px-q.r*.35,py);x.quadraticCurveTo(px-q.r*.36,py-q.r*.88,px,py-q.r*1.35);x.quadraticCurveTo(px+q.r*.32,py-q.r*.8,px+q.r*.35,py);x.closePath();x.fill();x.stroke()}
+  if(q.id==='shield55'&&hot&&!warm){if(!forgeFx97(0,px,py,0,(t-q.last)/.24,q.r,q.L>=6)){x.font='bold 14px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText(cfg[1],px,py)}}
+  else if(q.id==='pillar55'&&hot){x.beginPath();x.moveTo(px-q.r*.35,py);x.quadraticCurveTo(px-q.r*.36,py-q.r*.88,px,py-q.r*1.35);x.quadraticCurveTo(px+q.r*.32,py-q.r*.8,px+q.r*.35,py);x.closePath();x.fill();x.stroke()}
   else{const glyph=cfg[1];x.font='bold 14px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillStyle=color;x.fillText(glyph,px,py)}
-  if(q.L>=6)legendaryHalo29(px,py,q.r+4,q.id,t,.42);if(q.link69)linkedCombat69(px,py,q.r+4,q.link69,t,.42);
+  if(q.L>=6&&q.id!=='shield55')legendaryHalo29(px,py,q.r+4,q.id,t,.42);if(q.link69)linkedCombat69(px,py,q.r+4,q.link69,t,.42);
   x.restore();
  }
 }
@@ -1019,7 +1029,7 @@ const slash26=[false,true].map(leg=>Array.from({length:24},(_,i)=>{
  const gold=g.createLinearGradient(15,-16,29,16);gold.addColorStop(0,'#754014');gold.addColorStop(.4,'#fff0a1');gold.addColorStop(.65,'#e8ae39');gold.addColorStop(1,'#864912');g.fillStyle=gold;g.beginPath();g.moveTo(23,-5);g.quadraticCurveTo(13,-17,23,-20);g.quadraticCurveTo(32,0,23,20);g.quadraticCurveTo(13,17,23,5);g.fill();g.fillStyle='#631b24';g.fillRect(0,-4,21,8);g.strokeStyle='#b56849';g.lineWidth=1.1;for(let j=2;j<20;j+=4){g.beginPath();g.moveTo(j,-4);g.lineTo(j+3,4);g.stroke()}g.fillStyle=gold;g.beginPath();g.ellipse(0,0,5,6,0,0,Math.PI*2);g.fill();
  for(let j=0;j<19;j++){const t=(j+1)/20,aa=-span*t,rr=r+22+Math.sin(j*8.14)*19;g.save();g.translate(Math.cos(aa)*rr,Math.sin(aa)*rr);g.rotate(aa+Math.PI/2);g.globalAlpha=.35+.6*(1-t);g.fillStyle=pal[j%2?3:4];g.beginPath();g.ellipse(0,0,1.1+(j%3)*.55,3+(j%4),0,0,Math.PI*2);g.fill();g.restore()}return cv
 }));
-function whipVisual(f,X,Y){const u=Math.max(0,Math.min(1,1-f.t/(f.dur||.4))),im=slash26[0][Math.min(23,Math.floor(u*24))],size=f.w*2.65;x.save();x.translate(X(f.x),Y(f.y));x.rotate(f.a??0);x.globalAlpha=Math.min(1,f.t/(f.dur||.4)*5);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(f.id==='blades')x.filter='saturate(.06) brightness(1.2)'+(f.leg?' '+NEG41:'');else if(f.leg)x.filter=NEG41;x.drawImage(im,-size/2,-size/2,size,size);if(f.leg&&f.id)legendSlash67(x,f.id,u,f.w);x.restore();if(f.leg&&f.id){const a=f.a||0;const px=X(f.x)+Math.cos(a)*f.w*.6,py=Y(f.y)+Math.sin(a)*f.w*.6;x.save();x.globalAlpha=Math.min(.85,f.t*4);ring11(px,py,Math.max(4,f.w*.23),color28(f.id,6),1.2);x.restore()}}
+function whipVisual(f,X,Y){if(f.id==='halberd63'&&forgeFx97(1,X(f.x),Y(f.y),f.a??0,1-f.t/(f.dur||.23),f.w*1.3,!!f.leg))return;const u=Math.max(0,Math.min(1,1-f.t/(f.dur||.4))),im=slash26[0][Math.min(23,Math.floor(u*24))],size=f.w*2.65;x.save();x.translate(X(f.x),Y(f.y));x.rotate(f.a??0);x.globalAlpha=Math.min(1,f.t/(f.dur||.4)*5);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(f.id==='blades')x.filter='saturate(.06) brightness(1.2)'+(f.leg?' '+NEG41:'');else if(f.leg)x.filter=NEG41;x.drawImage(im,-size/2,-size/2,size,size);if(f.leg&&f.id)legendSlash67(x,f.id,u,f.w);x.restore();if(f.leg&&f.id){const a=f.a||0;const px=X(f.x)+Math.cos(a)*f.w*.6,py=Y(f.y)+Math.sin(a)*f.w*.6;x.save();x.globalAlpha=Math.min(.85,f.t*4);ring11(px,py,Math.max(4,f.w*.23),color28(f.id,6),1.2);x.restore()}}
 
 function blastVisual(f,X,Y){const u=Math.max(0,Math.min(1,1-f.t/.3)),a=1-u,px=X(f.x),py=Y(f.y),r=f.r*(.28+u*.9);shock13(px,py,r,0,a);if(!S.lo)for(let i=0;i<5;i++){const t=i*6.283/5;const h=Math.sin(u*Math.PI)*r*.55;halo11(px+Math.cos(t)*r*.6,py+Math.sin(t)*r*.35-h,r*.32,0,a*.8)}x.save();x.globalAlpha=a; x.fillStyle='#e84a2333';x.beginPath();x.arc(px,py,r,0,6.283);x.fill();for(const [s,w,col] of [[1,5,'#ff692f'],[.9,2,'#ffda85'],[.74,1,'#ff9f42']]){x.strokeStyle=col;x.lineWidth=w*a+.5;x.beginPath();x.arc(px,py,r*s,0,6.283);x.stroke()}if(!S.lo){for(let j=0;j<12;j++){const b=j*6.283/12+f.r*.08;x.fillStyle=j%2?'#ffbe60':'#ff682b';x.beginPath();x.arc(px+Math.cos(b)*r,py+Math.sin(b)*r,2*a+.6,0,6.283);x.fill()}}x.restore()}
 /* V11 : animations lisibles, atlas de lumière et effets à durée indépendante du gameplay */

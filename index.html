@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V111</title><meta name="crypte-version" content="111"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V112</title><meta name="crypte-version" content="112"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -99,7 +99,7 @@ SP.gob=d2(mk(ZB,{g:'#e8c030',r:'#fff',m:'#400',c:'#a07010',d:'#604008'}));ET.gob
 WP.bou=['Boule de feu','☄','Explose et enflamme les ennemis'];WP.arc=['Arc du rôdeur','🏹','Salves de flèches perforantes'];WP.gla=['Nova de glace','❄','Onde glacée qui ralentit'];
 Object.assign(CH,{py:{n:'Ignis',t:'Pyromancien',w:'bou',cost:99999999,hp:0,sp:0,dm:.2,ar:0,bn:1,d:'Boule de feu · +20 % dégâts, tout brûle',ob:['Tuer 1500 monstres',()=>(S.tk|0)>=1500]},rd:{n:'Faelan',t:'Rôdeur',w:'arc',cost:99999999,hp:0,sp:.05,dm:.1,ar:0,d:'Arc · tirs à distance, +5 % vitesse',ob:['Survivre 8 minutes',()=>S.best>=480]}});
 CH.mg.n='Morgrim';CH.mg.t='Nécromancien';CH.mg.d='Orbes d’âmes · +15 % dégâts';CH.rg.t='Assassin';CH.rg.cr=.15;CH.rg.d='Dagues · vitesse, 15 % de critiques';CH.kn.ar=3;CH.kn.d='Épée maudite · +20 PV, −1 dégât subi';CH.pa.d='Aura ardente · +1 armure, régénération';
-const EV={fou:['arm','Lame du chevalier maudit'],dag:['cel','Tempête de lames'],bou:['pui','Apocalypse'],orb:['vig','Chœur des damnés'],gla:['mag','Hiver éternel'],arc:['vit','Pluie céleste'],lan:[null,'Traque implacable'],ham:[null,'Marteau du jugement'],sha:[null,'Éclipse éternelle'],blades:[null,'Couronne de lames'],fdr:[null,'Courroux céleste'],aur:[null,'Fournaise infernale']};
+const EV={fou:['arm','Lame du chevalier maudit'],dag:['cel','Tempête de lames'],bou:['pui','Apocalypse'],orb:['vig','Chœur des damnés'],gla:['mag','Hiver éternel'],arc:['vit','Pluie céleste'],lan:[null,'Traque implacable'],ham:[null,'Marteau du jugement'],sha:[null,'Éclipse éternelle'],blades:[null,'Couronne d’acier lunaire'],fdr:[null,'Courroux céleste'],aur:[null,'Fournaise infernale']};
 const DF=[['Normal',1,1],['Difficile',1.5,1.5],['Cauchemar',2.2,2.2],['Enfer',3.2,3.2]],MP=['Cimetière maudit','Forêt corrompue','Citadelle infernale'];
 let OB=[],mu=0;
 const CHS=mk(['kkkkkkkk','kbbbbbbk','kbbbbbbk','kkkyykkk','kbbyybbk','kbbbbbbk','kkkkkkkk'],{k:'#2a1808',b:'#8a5a28',y:'#ffd040'});
@@ -649,7 +649,7 @@ function pulseClassAlliance55(f){
  const cx=reach?enemy.x:p.x,cy=reach?enemy.y:p.y;queueField55(skill,6,cx,cy,spec,[f.a,f.b]);
  p.next40??={};p.next40[f.key]=G.t+spec[4];return true;
 }
-const FORGE97=new Image();FORGE97.decoding='async';FORGE97.src='assets/forge97/rivet-sillon.webp';
+const FORGE97=new Image();FORGE97.decoding='async';FORGE97.src='assets/forge112/rivet-sillon.webp';
 function forgeFx97(kind,px,py,a,progress,r,leg,ctx=x){
  if(FORGE97.naturalWidth!==1536||FORGE97.naturalHeight!==1024)return false;
  const i=Math.max(0,Math.min(15,Math.floor(progress*16))), row=kind*4+(leg?2:0)+(i>>3);
@@ -1245,9 +1245,25 @@ const slash26=[false,true].map(leg=>Array.from({length:24},(_,i)=>{
  const gold=g.createLinearGradient(15,-16,29,16);gold.addColorStop(0,'#754014');gold.addColorStop(.4,'#fff0a1');gold.addColorStop(.65,'#e8ae39');gold.addColorStop(1,'#864912');g.fillStyle=gold;g.beginPath();g.moveTo(23,-5);g.quadraticCurveTo(13,-17,23,-20);g.quadraticCurveTo(32,0,23,20);g.quadraticCurveTo(13,17,23,5);g.fill();g.fillStyle='#631b24';g.fillRect(0,-4,21,8);g.strokeStyle='#b56849';g.lineWidth=1.1;for(let j=2;j<20;j+=4){g.beginPath();g.moveTo(j,-4);g.lineTo(j+3,4);g.stroke()}g.fillStyle=gold;g.beginPath();g.ellipse(0,0,5,6,0,0,Math.PI*2);g.fill();
  for(let j=0;j<19;j++){const t=(j+1)/20,aa=-span*t,rr=r+22+Math.sin(j*8.14)*19;g.save();g.translate(Math.cos(aa)*rr,Math.sin(aa)*rr);g.rotate(aa+Math.PI/2);g.globalAlpha=.35+.6*(1-t);g.fillStyle=pal[j%2?3:4];g.beginPath();g.ellipse(0,0,1.1+(j%3)*.55,3+(j%4),0,0,Math.PI*2);g.fill();g.restore()}return cv
 }));
-function whipVisual(f,X,Y){if(f.id==='halberd63'&&forgeFx97(1,X(f.x),Y(f.y),f.a??0,1-f.t/(f.dur||.23),f.w*1.3,!!f.leg))return;const u=Math.max(0,Math.min(1,1-f.t/(f.dur||.4))),im=slash26[0][Math.min(23,Math.floor(u*24))],size=f.w*2.65;x.save();x.translate(X(f.x),Y(f.y));x.rotate(f.a??0);x.globalAlpha=Math.min(1,f.t/(f.dur||.4)*5);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(f.id==='blades')x.filter='saturate(.06) brightness(1.2)'+(f.leg?' '+NEG41:'');else if(f.leg)x.filter=NEG41;x.drawImage(im,-size/2,-size/2,size,size);if(f.leg&&f.id)legendSlash67(x,f.id,u,f.w);x.restore();if(f.leg&&f.id){const a=f.a||0;const px=X(f.x)+Math.cos(a)*f.w*.6,py=Y(f.y)+Math.sin(a)*f.w*.6;x.save();x.globalAlpha=Math.min(.85,f.t*4);ring11(px,py,Math.max(4,f.w*.23),color28(f.id,6),1.2);x.restore()}}
+const CROWN_SWORD112=new Image(),CROWN_TRAIL112=new Image();
+CROWN_SWORD112.src='assets/forge112/tiny-swords.webp';
+CROWN_TRAIL112.src='assets/forge112/sword-trail.webp';
+function crownVisual112(f,X,Y,g=x){
+ if(f.id!=='blades'||!f.leg||!CROWN_SWORD112.naturalWidth||!CROWN_TRAIL112.naturalWidth)return false;
+ const a=(f.a??0)-1.57,px=X(f.x),py=Y(f.y),rot=(G.t||0)*6+a*.77,r=65;
+ const tip=(lag)=>[px+(Math.cos(a-3*lag)-Math.cos(a))*r+Math.cos(rot-6*lag)*17,py+(Math.sin(a-3*lag)-Math.sin(a))*r+Math.sin(rot-6*lag)*17];
+ g.save();g.filter='none';g.imageSmoothingEnabled=true;
+ for(let i=6;i>=0;i--){
+  const [tx,ty]=tip(.009+i*.012),[ux,uy]=tip(Math.max(0,.009+(i-1)*.012)),dx=ux-tx,dy=uy-ty,len=Math.hypot(dx,dy)+2,th=6-.42*i;
+  g.save();g.translate((tx+ux)/2,(ty+uy)/2);g.rotate(Math.atan2(dy,dx));g.globalAlpha*=.82*(1-i/7)**1.25;
+  g.drawImage(CROWN_TRAIL112,-len/2,-th/2,len,th);g.restore();
+ }
+ g.translate(px,py);g.rotate(rot);g.drawImage(CROWN_SWORD112,-20,-20,40,40);g.restore();
+ return true;
+}
+function whipVisual(f,X,Y){if(crownVisual112(f,X,Y))return;if(f.id==='halberd63'&&forgeFx97(1,X(f.x),Y(f.y),f.a??0,1-f.t/(f.dur||.23),f.w*1.3,!!f.leg))return;const u=Math.max(0,Math.min(1,1-f.t/(f.dur||.4))),im=slash26[0][Math.min(23,Math.floor(u*24))],size=f.w*2.65;x.save();x.translate(X(f.x),Y(f.y));x.rotate(f.a??0);x.globalAlpha=Math.min(1,f.t/(f.dur||.4)*5);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(f.id==='blades')x.filter='saturate(.06) brightness(1.2)'+(f.leg?' '+NEG41:'');else if(f.leg)x.filter=NEG41;x.drawImage(im,-size/2,-size/2,size,size);if(f.leg&&f.id)legendSlash67(x,f.id,u,f.w);x.restore();if(f.leg&&f.id){const a=f.a||0;const px=X(f.x)+Math.cos(a)*f.w*.6,py=Y(f.y)+Math.sin(a)*f.w*.6;x.save();x.globalAlpha=Math.min(.85,f.t*4);ring11(px,py,Math.max(4,f.w*.23),color28(f.id,6),1.2);x.restore()}}
 
-const EMBER99=new Image();EMBER99.decoding='async';EMBER99.src='assets/forge99/anneau-braises.webp';
+const EMBER99=new Image();EMBER99.decoding='async';EMBER99.src='assets/forge112/anneau-braises.webp';
 function axeEmber99(f,X,Y,g=x){
  if(f.id!=='axe63'||f.k!=='ex'||f.link69||EMBER99.naturalWidth!==1280||EMBER99.naturalHeight!==640)return false;
  const progress=Math.max(0,Math.min(1,1-f.t/.33)), i=Math.min(15,Math.floor(progress*16)), s=f.r*160/51.3;

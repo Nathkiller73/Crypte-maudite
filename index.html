@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V118</title><meta name="crypte-version" content="118"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V119</title><meta name="crypte-version" content="119"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -129,7 +129,7 @@ async function refreshVersion22(){
  }catch{info.textContent='Impossible de vérifier la version en ligne. Réessaie dans un instant.'}
  finally{button.disabled=false}
 }
-function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Le Cultiste des chaînes ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button id='updateGame' class='b update-access' onclick='refreshVersion22()' aria-describedby='updateStatus'><span aria-hidden='true'>↻</span> Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button>`)}
+function menu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>V${WEB_VERSION} · Le Cultiste des chaînes ${'🔥'.repeat(1+cm())} · ${DF[S.df|0][0]} · ${MP[S.map|0]}</div><div class=gd>🪙 ${S.g}</div><button class=b onclick='start()'>⚔ Partir au combat</button><button class=b onclick='raidMenu()'>◈ Mode Pillage</button><button id='updateGame' class='b update-access' onclick='refreshVersion22()' aria-describedby='updateStatus'><span aria-hidden='true'>↻</span> Rechercher une mise à jour</button><div class='sub' id='updateStatus' role='status' aria-live='polite'></div><button class=b onclick='coop20()'>Coopération en ligne · Bientôt</button><button class=b onclick='por()'>🌀 Portail</button><button class=b onclick='chr()'>🍺 Taverne</button><button class=b onclick='shop()'>⚒ Forge</button><button class=b onclick='gri()'>📖 Grimoire</button><button class=b onclick='tro()'>🏆 Trophées</button><button class='b s' onclick='opt()'>⚙ Réglages</button>`)}
 function por(){let h=`<h2>Portail</h2><div class=sub>Carte</div>`;MP.forEach((n,i)=>{const ok=S.best>=i*300;h+=`<button class='b${(S.map|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.map=${i};sv();por()'>${ok?n:'🔒 '+n+' ('+fmt(i*300)+')'}</button>`});h+=`<div class=sub>Difficulté</div>`;DF.forEach((d,i)=>{const ok=i<=(S.dif|0);h+=`<button class='b${(S.df|0)==i?'':' s'}' ${ok?'':'disabled'} onclick='S.df=${i};sv();por()'>${ok?d[0]+' · or ×'+d[2]:'🔒 '+d[0]}</button>`});show(h+`<div class=sub>Gagne une partie pour débloquer la difficulté suivante</div><button class='b s' onclick='menu()'>← Retour</button>`)}
 function gri(){let h=`<h2>Grimoire</h2><div class=sub>Arme niveau 5 → évolution légendaire au prochain choix</div>`;for(const k in EV){const d=S.dv&&S.dv[k];h+=`<div class='row ${d?'legend29':''}' ${d?`style="--legend:${color28(k,6)}"`:''}><div><b>${d?EV[k][1]:'???'}</b><br><small>${WP[k][0]} niv. 5 → niveau 6</small></div></div>`}show(h+`<button class='b' onclick='alliancesBook40()'>✦ Répertoire des symbioses</button><button class='b s' onclick='menu()'>← Retour</button>`)}
 function alliancesBook40(){
@@ -360,7 +360,7 @@ setInterval(()=>{if(!AC)return;const muted=!!(S.mus||S.mute||document.hidden);if
 function opt(){show(`<h2>Réglages</h2><button class='b s' onclick='S.mus=S.mus?0:1;sv();opt()'>Musique : ${S.mus?'coupée':'activée'}</button><button class='b s' onclick='S.sfx=S.sfx?0:1;sv();opt()'>Bruitages : ${S.sfx?'coupés':'activés'}</button><button class='b s' onclick='S.q=(Q()+1)%3;S.lo=S.q?0:1;sv();opt()'>Graphismes : ${['bas','moyen','élevé'][Q()]}</button><button class='b s' onclick='S.ns=S.ns?0:1;sv();opt()'>Tremblements : ${S.ns?'non':'oui'}</button><button class='b s' onclick='menu()'>← Retour</button>`)}
 /* état */
 let st='menu',p,E=[],GM=[],PR=[],EP=[],PT=[],FX=[],G={},sh=0,mx=0,jid=null,ox=0,oy=0,jx=0,jy=0,keys={},CHO=[],fr=0;
-const setSt=s=>{st=s;if(s!='play'){jid=null;jx=jy=0;keys={}}if(s=='menu')setTr('menu');pb.style.display=s=='play'?'block':'none';ultHud41()};
+const setSt=s=>{st=s;if(s!='play'){jid=null;jx=jy=0;keys={}}if(s=='menu')setTr('menu');pb.style.display=s=='play'?'block':'none';ultHud41();raidHud()};
 const fmt=t=>(t/60|0)+':'+('0'+(t%60|0)).slice(-2);
 const show=(h,k)=>{const y=ui.scrollTop;ui.innerHTML=h;ui.style.display='flex';ui.scrollTop=k?y:0},hide=()=>ui.style.display='none';
 function legacyMenu(){setSt('menu');show(`<h1>CRYPTE<br>MAUDITE</h1><div class=sub>Survis à la nuit éternelle</div><div class=gd>🪙 ${S.g}</div><button class=b onclick="start()">⚔ JOUER</button><button class=b onclick="shop()">🏪 Boutique</button><button class=b onclick="chr()">🛡 Personnages</button><div class=sub>Meilleur temps : ${fmt(S.best)}</div>`)}
@@ -427,13 +427,29 @@ function ultAuto43(){if(st!=='play'||!p||p.hp<=0)return;if(p.hp>p.mh*.1){p.ultAr
 function ultHud41(){const b=$('ult41'),u=st==='play'&&p&&ULT41[p.ultClass||S.sel];if(!b)return;if(!u){b.style.display='none';return}b.style.display='flex';
 const left=Math.max(0,Math.ceil((p.ultNext||0)-G.t)),label=left?'Recharge : '+left+' s':!p.ultArmed?'Remonte au-dessus de 10 %':G.t<(p.ultRetry||0)?'Attend un point sûr':'Prêt · auto à 10 %',key=u[0]+'|'+label;
 if(b.dataset.state===key)return;b.dataset.state=key;b.dataset.ready=!left&&p.ultArmed?'1':'0';b.innerHTML='<span>'+u[1]+' '+u[0]+'<small>'+label+'</small></span>'}
-function chr(){let h=`<h2>Personnages</h2><div class=sub>Toutes les classes sont libres. Joue une classe pour gagner son XP.<br>Ton ultime se déclenche automatiquement à 10 % de vie ou moins, s’il est prêt.</div>`;
+const HERO_PRICE119={kn:0,rd:100,rg:125,mg:160,pa:160,py:190};
+function heroOwned119(k){return Object.hasOwn(HERO_PRICE119,k)&&(k==='kn'||S.sel===k||(Array.isArray(S.c)&&S.c.includes(k))||classXP42(k)>0)}
+function heroListConfirm119(k){
+ if(!Object.hasOwn(HERO_PRICE119,k))return;
+ if(heroOwned119(k)){pc(k);return}
+ const price=HERO_PRICE119[k];
+ if((Number(S.g)||0)<price)return;
+ show(`<h2>Recruter ${CH[k].n} ?</h2><div class=sub>${price} pièces d’or du jeu · accès permanent</div><button class=b onclick="heroBuy119('${k}')">Recruter pour ${price} pièces</button><button class="b s" onclick="chr()">Annuler</button>`);
+}
+function heroBuy119(k){
+ if(st!=='menu'||!Object.hasOwn(HERO_PRICE119,k)||heroOwned119(k))return;
+ const price=HERO_PRICE119[k], gold=Math.max(0,Number(S.g)||0);if(gold<price)return;
+ const roster=Array.isArray(S.c)?S.c:[], data={...S,g:gold-price,c:[...new Set([...roster,'kn',S.sel,k])],sel:k};
+ try{localStorage.cmsave=JSON.stringify(data)}catch{show(`<h2>Sauvegarde inaccessible</h2><div class=sub>Aucune pièce dépensée.</div><button class=b onclick="chr()">Retour</button>`);return}
+ S=data;chr();
+}
+function chr(){let h=`<h2>Personnages</h2><div class=sub>Recrutez les autres classes avec les pièces d’or du jeu. Les héros déjà joués restent accessibles.<br>Ton ultime se déclenche automatiquement à 10 % de vie ou moins, s’il est prêt.</div>`;
  for(const k in CH){const c=CH[k],rank=classRank42(k),next=CLASS_STEPS42[rank],u=ULT41[k];
-  h+=`<div class=row><img data-hero-portrait="${k}" src="${heroIcon48(k)}" alt=""><div style="flex:1"><b>${c.n}</b> <small>${c.t} · Rang ${rank}</small><br><small>${c.d}</small><br><small>Arsenal : ${classWeapons54(k).map(w=>WP[w][0]).join(' · ')}</small><br><small>${u[1]} ${u[0]} · ${u[3]}</small><br><small>${next==null?'Maîtrise maximale':classXP42(k)+' / '+next+' XP'}</small><br><small>${rank>=3?'Maîtrise : ':'Au rang 3 : '}${CLASS_PERKS42[k]}</small><br><small>${rank>=2?'Recharge d’ultime réduite avec le rang':'Au rang 2 : recharge d’ultime réduite'}</small></div><button class=b2 ${S.sel===k?'disabled':''} onclick="pc('${k}')">${S.sel===k?'Choisi':'Choisir'}</button></div>`;
+  h+=`<div class=row><img data-hero-portrait="${k}" src="${heroIcon48(k)}" alt=""><div style="flex:1"><b>${c.n}</b> <small>${c.t} · Rang ${rank}</small><br><small>${c.d}</small><br><small>Arsenal : ${classWeapons54(k).map(w=>WP[w][0]).join(' · ')}</small><br><small>${u[1]} ${u[0]} · ${u[3]}</small><br><small>${next==null?'Maîtrise maximale':classXP42(k)+' / '+next+' XP'}</small><br><small>${rank>=3?'Maîtrise : ':'Au rang 3 : '}${CLASS_PERKS42[k]}</small><br><small>${rank>=2?'Recharge d’ultime réduite avec le rang':'Au rang 2 : recharge d’ultime réduite'}</small></div><button class=b2 ${S.sel===k||(!heroOwned119(k)&&(Number(S.g)||0)<HERO_PRICE119[k])?'disabled':''} onclick="heroListConfirm119('${k}')" aria-label="${heroOwned119(k)?'Choisir':'Recruter'} ${c.n}">${S.sel===k?'Choisi':heroOwned119(k)?'Choisir':HERO_PRICE119[k]+' or'}</button></div>`;
  }
  show(h+`<button class="b s" onclick="menu()">← Retour</button>`,1)
 }
-function pc(k){if(!Object.hasOwn(CH,k))return;initA();if(!Array.isArray(S.c))S.c=[];if(!S.c.includes(k))S.c.push(k);S.sel=k;sv();snd(500,.2,'square',.05,500);chr()}
+function pc(k){if(!Object.hasOwn(CH,k)||!heroOwned119(k))return;initA();if(!Array.isArray(S.c))S.c=[];if(!S.c.includes(k))S.c.push(k);S.sel=k;sv();snd(500,.2,'square',.05,500);chr()}
 
 function pause(){if(st!='play')return;setSt('pause');show(`<h2>Pause</h2><button class=b onclick="resume()">▶ Reprendre</button><button class="b s" onclick="S.mute^=1;sv();pause2()">Son : ${S.mute?'coupé':'activé'}</button><button class="b s" onclick="end(false)">Abandonner</button>`)}
 function pause2(){setSt('play');pause()}
@@ -441,7 +457,7 @@ function resume(){hide();setSt('play')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 /* partie */
 function calc(){const k=p.classId||S.sel,c=CH[k],u=forgeTotal64(k),q=p.ps;p.mh=100+10*(u.vit|0)+c.hp+20*q.vig;p.rg=.4*q.vig+(c.rg||0);p.sp=78*(1+.04*(u.agi|0)+c.sp+.08*q.vit);p.dm=1+.05*(u.pui|0)+c.dm+.12*q.pui;p.cd=Math.max(.4,1-.08*q.cel);p.mg=40*(1+.1*(u.mag|0)+.3*q.mag);p.ar=(u.arm|0)+q.arm+c.ar;p.xm=1+.08*(u.sag|0);p.gm=1+.1*(u.av|0);p.cr=c.cr||0;p.bn=c.bn||0;const cu=1+.25*(p.cu|0);p.dm*=cu*(1+.08*(q.eye||0));p.xm*=cu;p.mh+=15*(q.heart||0)+5*(q.ward||0);p.ar+=q.ward||0;p.cr=Math.min(.65,p.cr+.04*(q.luck||0));mastery42(p,p.classId||S.sel);applySpecialty44(p,p.classId||S.sel)}
-function start(){initA();const c=CH[S.sel];p={x:0,y:0,fx:1,an:0,mv:0,iv:0,xp:0,lv:1,nx:9,w:{},ps:Object.fromEntries(Object.keys(PS).map(k=>[k,0])),tm:{},rv:forgeTotal64(S.sel).rev,oa:0};p.classId=S.sel;p.ultClass=S.sel;p.ultNext=0;p.ultArmed=true;p.ultRetry=0;p.w[c.w]=1;p.rerolls=2;p.banish=[];p.slw=0;calc();p.hp=p.mh;E=[];GM=[];PR=[];EP=[];PT=[];FX=[];G={t:0,k:0,gold:0,sp:0,sw:45,bi:0,bk:0,msg:'',mt:0,hint:6,df:DF[S.df|0],ev:60,bm:0};OB=[];DN=[];resetBlood45();setTr('p'+(S.map|0));hide();setSt('play')}
+function start(){initA();const c=CH[S.sel];p={x:0,y:0,fx:1,an:0,mv:0,iv:0,xp:0,lv:1,nx:9,w:{},ps:Object.fromEntries(Object.keys(PS).map(k=>[k,0])),tm:{},rv:forgeTotal64(S.sel).rev,oa:0};p.classId=S.sel;p.ultClass=S.sel;p.ultNext=0;p.ultArmed=true;p.ultRetry=0;p.w[c.w]=1;p.rerolls=2;p.banish=[];p.slw=0;calc();p.hp=p.mh;E=[];GM=[];PR=[];EP=[];PT=[];FX=[];G={t:0,k:0,gold:0,sp:0,sw:45,bi:0,bk:0,msg:'',mt:0,hint:6,df:DF[S.df|0],ev:60,bm:0};if(RAID_NEXT)raidInit();OB=[];DN=[];resetBlood45();setTr('p'+(S.map|0));hide();setSt('play')}
 function say(m){G.msg=m;G.mt=2.5}
 function bossVitality41(rank){return ({1:2.4,2:2.75,3:3})[rank]||1}
 function spawn(t,a,source){const T=ET[t],cultMinion=t==='ske'&&source==='cultiste-des-chaines';a=a==null?Math.random()*6.283:a;const d=Math.hypot(150,VH/2)+30,hs=T.B?1+G.t/900:1+G.t/170;E.push({t,x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d,hp:T.h*hs*G.df[1]*bossVitality41(T.B),m:T.h*hs*G.df[1]*bossVitality41(T.B),sp:T.s*(T.B?1.55:1)*(1+Math.min(.5,G.t/1800))*(.9+Math.random()*.2),dm:T.d*(1+G.t/900)*(1+.25*(p.cu|0))*(1+.25*(G.df[1]-1)),xp:T.x,r:T.r,g:T.g,B:T.B,c:T.c,kx:0,ky:0,f:0,ot:0,cd:2,ph:Math.random()*6});const q=E[E.length-1];if(cultMinion){q.cultMinion=true;q.hp*=1.38;q.m*=1.38;q.sp*=1.08;q.dm*=1.12}if(!T.B&&G.df[1]>1&&Math.random()<.05*G.df[1]&&!cultMinion){q.el=1;q.hp*=4;q.m*=4;q.xp*=4;q.g*=4;q.r*=1.3;q.dm*=1.3}}
@@ -492,8 +508,8 @@ function heroHurt61(k){
   return true;
  }catch(_){return false}
 }
-function hurt(d){if(p.iv>0||!(d>0))return;d=Math.max(1,Math.round(d-p.ar));if(G.t<(p.guardTime55||0)){d=Math.max(1,Math.ceil(d*(1-p.guardPower55)));p.guardTime55=0}if(p.hp>p.mh*.1){p.ultArmed=true;p.ultRetry=0}const prev=p.hp;p.hp-=d;const lost=Math.max(0,prev-Math.max(0,p.hp));markBlood45(p.x,p.y,G.t,lost);if(lost>0){p.hurtAt87=G.t;if(p.ps.arm>0)relicCue105(1,.26);}const cried=lost>0&&heroHurt61(p.classId||S.sel);p.iv=.5;sh=6;G.fl=.25;snd(100,.2,'sawtooth',cried?.045:.07,-50);if(ultimate41()&&st!=='play')return;if(p.hp<=0){if(p.rv>0){p.rv--;p.hp=p.mh/2;p.iv=2.5;sh=12;for(const e of E)if(!e.B&&Math.hypot(e.x-p.x,e.y-p.y)<180)hit(e,9999);say('Seconde chance !')}else end(false)}}
-function end(w){if(st=='menu'||st=='over')return;const xp42=classAward42(G,w);const g=Math.floor(G.gold*p.gm*G.df[2])+(w?200:0);S.tk=(S.tk|0)+G.k;S.runs=(S.runs||0)+1;S.wins=(S.wins||0)+(w?1:0);S.maxLevel=Math.max(S.maxLevel||0,p.lv);if(w&&(S.df|0)==(S.dif|0)&&(S.dif|0)<3)S.dif=(S.dif|0)+1;chal();S.g+=g;S.best=Math.max(S.best,G.t|0);sv();setSt('over');setTr(w?'win':'lose');show(`<h1 style="font-size:34px">${w?'VICTOIRE !':'TU ES MORT'}</h1><div class=sub style="font-size:17px">Temps : ${fmt(G.t)} · Monstres tués : ${G.k}<br>Niveau ${p.lv} · Boss vaincus : ${G.bk}<br>+${xp42.earned} XP pour ${CH[xp42.k]?.n||"la classe"}${xp42.up?" · Rang "+xp42.rank+" atteint !":""}</div><div class=gd>+${g} 🪙${G.cb?' · défis +'+G.cb:''}</div><button class=b onclick="start()">↻ REJOUER</button><button class="b s" onclick="menu()">Menu</button>`)}
+function hurt(d){if(p.iv>0||!(d>0))return;d=Math.max(1,Math.round(d-p.ar));if(G.t<(p.guardTime55||0)){d=Math.max(1,Math.ceil(d*(1-p.guardPower55)));p.guardTime55=0}if(p.hp>p.mh*.1){p.ultArmed=true;p.ultRetry=0}const prev=p.hp;p.hp-=d;const lost=Math.max(0,prev-Math.max(0,p.hp));if(G.raid)G.raid.damage+=lost;markBlood45(p.x,p.y,G.t,lost);if(lost>0){p.hurtAt87=G.t;if(p.ps.arm>0)relicCue105(1,.26);}const cried=lost>0&&heroHurt61(p.classId||S.sel);p.iv=.5;sh=6;G.fl=.25;snd(100,.2,'sawtooth',cried?.045:.07,-50);if(ultimate41()&&st!=='play')return;if(p.hp<=0){if(p.rv>0){p.rv--;p.hp=p.mh/2;p.iv=2.5;sh=12;for(const e of E)if(!e.B&&Math.hypot(e.x-p.x,e.y-p.y)<180)hit(e,9999);say('Seconde chance !')}else end(false)}}
+function end(w){if(st=='menu'||st=='over')return;if(G?.raid){raidFinish(false);return;}const xp42=classAward42(G,w);const g=Math.floor(G.gold*p.gm*G.df[2])+(w?200:0);S.tk=(S.tk|0)+G.k;S.runs=(S.runs||0)+1;S.wins=(S.wins||0)+(w?1:0);S.maxLevel=Math.max(S.maxLevel||0,p.lv);if(w&&(S.df|0)==(S.dif|0)&&(S.dif|0)<3)S.dif=(S.dif|0)+1;chal();S.g+=g;S.best=Math.max(S.best,G.t|0);sv();setSt('over');setTr(w?'win':'lose');show(`<h1 style="font-size:34px">${w?'VICTOIRE !':'TU ES MORT'}</h1><div class=sub style="font-size:17px">Temps : ${fmt(G.t)} · Monstres tués : ${G.k}<br>Niveau ${p.lv} · Boss vaincus : ${G.bk}<br>+${xp42.earned} XP pour ${CH[xp42.k]?.n||"la classe"}${xp42.up?" · Rang "+xp42.rank+" atteint !":""}</div><div class=gd>+${g} 🪙${G.cb?' · défis +'+G.cb:''}</div><button class=b onclick="start()">↻ REJOUER</button><button class="b s" onclick="menu()">Menu</button>`)}
 function lvlup(){setSt('lvl');p.canBanish=true;renderChoices()}
 const weaponTypes24={fou:'Mêlée',ham:'Mêlée',dag:'Distance',arc:'Distance',lan:'Distance',bou:'Magie',fdr:'Magie',aur:'Zone',gla:'Zone',sha:'Zone',orb:'Orbite',blades:'Orbite'};const CLASS_SKILLS55={
  axe63:['Hache du rempart','🪓','Tourne sur toi-même : frappe et repousse les monstres tout autour.','Tourbillon du rempart','Balayage','#d8a278',0,48,3.8,1,.05,12],
@@ -1303,12 +1319,14 @@ let mx_=jx,my_=jy,kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.q||keys
 let m=Math.hypot(mx_,my_);if(m<.15){mx_=my_=0;m=0}else if(m>1){mx_/=m;my_/=m}
 const sw=p.slw>0?.5:1;p.slw=Math.max(0,(p.slw||0)-dt);if(!p.collisionReady32&&mask32(S.map|0)){safeSpawn32(p,S.map|0,7*knightScale108(p));p.collisionReady32=true}const sprint=p.ultRush>G.t?1.8:1,x48=p.x,y48=p.y;movePlayer108(p,mx_*p.sp*dt*sw*sprint,my_*p.sp*dt*sw*sprint,S.map|0);moveHero48(p,x48,y48,dt);{const ci=Math.floor(p.x/90),cj=Math.floor(p.y/90),hh=((ci*73856093)^(cj*19349663))>>>0;if((S.map|0)==2&&(maps31[2].naturalWidth?lava31(p.x,p.y):(hh%100>=92&&Math.hypot(p.x-ci*90-45,p.y-cj*90-45)<28)))hurt(6)}p.mv=m>0;if(p.mv){p.an+=dt;if(Math.abs(mx_)>.1)p.fx=mx_>0?1:-1}
 p.iv-=dt;p.hp=Math.min(p.mh,p.hp+p.rg*dt);ultAuto43();if(st!=='play')return;
+if(G.raid){raidTick();if(st!=='play')return;}else{
 if(G.t>=900)return end(true);
 if(G.t>=(G.nextGift||180)){G.nextGift=(G.nextGift||180)+180;p.rerolls++;say('Faveur des anciens : +1 relance !')}
 /* director */
 G.sp-=dt;if(G.sp<=0){G.sp=Math.max(.12,.55-G.t/1800);const n=(2+(G.t/110|0))*(G.bm>0?2:1),cap=85+G.t*.22,r=Math.random()*10;if(G.t>60&&Math.random()<.003){spawn('gob');say('Un gobelin doré ! Attrape-le !')}for(let i=0;i<n&&E.length<cap;i++){const types=LV[S.map|0].e,unlocked=G.t<35?3:Math.min(types.length,3+Math.floor(G.t/35));spawn(types[Math.random()*unlocked|0])}}
 if(G.t>G.sw){G.sw+=70;say('Une nuée approche !');const a=Math.random()*6.283;for(let i=0;i<20;i++)spawn(LV[S.map|0].e[0],a+(i-10)*.05)}
 const bs=BS[G.bi];if(bs&&G.t>=bs[0]){G.bi++;say('Un boss approche !');for(let i=0;i<(bs[2]||1);i++)spawn(bs[1]=='fin'?LV[S.map|0].f:bs[1])}
+}
 /* armes */
 gridBuild();
 pulseAlliances40();if(st!=='play')return;tickFields55();if(st!=='play')return;contactAttack83(dt);if(st!=='play')return;tickAtk90();if(st!=='play')return;
@@ -1867,7 +1885,7 @@ const X=v=>Math.round(v-cx),Y=v=>Math.round(v-cy),T=performance.now()/1000;
 if(!S.lo)drawAtmos(cx,cy,b,T);
 if(!live){for(let i=0;i<=cm();i++){const bx=X(mx+150)-80+i*40,by=Y(Math.sin(mx/200)*60+VH/2)+10;x.drawImage(DC2[0][3][0],bx,by,48,48);x.drawImage(FL[(T*8+i|0)%3],bx+12,by-14,24,24)}const frames=idle18[S.sel]||SP[S.sel],im=frames[(T*8|0)%frames.length];if(!blitHero48(x,S.sel,0,X(mx+150),Y(Math.sin(mx/200)*60+VH/2)+37,.62))x.drawImage(im,X(mx+150)-36,Y(Math.sin(mx/200)*60+VH/2)-44,72,84);x.setTransform(1,0,0,1,0,0);x.drawImage(vignette,0,0,W,H);return}
 const on=(a,bb)=>a>cx-60&&a<cx+360&&bb>cy-60&&bb<cy+VH+60;
-drawBlood45(x,X,Y,on,G.t);drawClassFields55(X,Y,on,G.t);lavaMeteorArt(X,Y,on,G.t,false);
+drawBlood45(x,X,Y,on,G.t);if(G.raid)raidDraw(X,Y,on);drawClassFields55(X,Y,on,G.t);lavaMeteorArt(X,Y,on,G.t,false);
 for(const g of GM){if(!on(g.x,g.y))continue;const gx=X(g.x),gy=Y(g.y);drawLoot(gx,gy+Math.sin(T*4+g.x*.08)*2,g.v,g.h)}
 for(const o of OB){if(!on(o.x,o.y))continue;const ox_=X(o.x),oy_=Y(o.y);if(o.k=='c'){const cc=o.q<.6?['rgba(255,255,255,.34)','rgba(220,220,220,0)']:o.q<.9?['rgba(120,200,255,.38)','rgba(74,160,255,0)']:['rgba(255,190,90,.4)','rgba(255,120,32,0)'];glowBall(ox_,oy_,24+Math.sin(T*4)*2,cc[0],cc[1]);x.drawImage(CHS,ox_-12,oy_-10)}else{glowBall(ox_,oy_,18+Math.sin(T*3)*3,'rgba(210,120,255,.26)','rgba(120,40,170,0)');x.strokeStyle='rgba(224,176,255,.85)';x.lineWidth=2;x.beginPath();x.arc(ox_,oy_,12+Math.sin(T*3)*2,0,6.283);x.stroke();x.fillStyle='#f2d6ff';x.fillRect(ox_-1,oy_-6+Math.sin(T*3)*2,3,12)}}
 if(p.w.aur&&!drawAuraRetouch(p.w.aur,X(p.x),Y(p.y),T)){x.save();if(p.w.aur>=6)x.filter=NEG41;const r=34+9*p.w.aur,px=X(p.x),py=Y(p.y);halo11(px,py,r,0,.4);shock13(px,py,r,0,.65);ring11(px,py,r,'#e87937',2);ring11(px,py,r*(.87+.035*Math.sin(T*6)),'#ffd08a',1.5);rune11(px,py,r-5,T*.6,'#ffb96d',12);if(!S.lo)for(let j=0;j<8;j++){const a=j*6.283/8+T*.8;halo11(px+Math.cos(a)*r,py+Math.sin(a)*r,9,0,.8)}x.restore();if(p.w.aur>=6)legendaryHalo29(px,py,r,'aur',T)}
@@ -1907,5 +1925,116 @@ const pu_=e=>{if(e.pointerId===jid){jid=null;jx=jy=0}};cv.addEventListener('poin
 addEventListener('keydown',e=>{keys[e.key]=1;if(e.key=='Escape')st=='play'?pause():st=='pause'&&resume()});addEventListener('keyup',e=>keys[e.key]=0);
 let lt=0,lastDraw=0,lastState='',perfN=0,perfSum=0,fastWindows=0;
 function loop(ts){const elapsed=lt?Math.max(0,(ts-lt)/1000):0;lt=ts;if(document.hidden){requestAnimationFrame(loop);return}const dt=Math.min(.05,elapsed);if(st=='play'){upd(dt);if(elapsed>0&&elapsed<.25){perfN++;perfSum+=elapsed;if(perfN>=90){const avg=perfSum/perfN;perfN=0;perfSum=0;if(avg>.024&&renderScale>.60){renderScale=Math.max(.60,renderScale-.15);rs();fastWindows=0}else if(avg<.018&&renderScale<1){if(++fastWindows>=4){renderScale=Math.min(1,renderScale+.15);rs();fastWindows=0}}else fastWindows=0}}}const interval=st=='play'?0:st=='menu'?32:66;if(ts-lastDraw>=interval||lastState!==st){draw(Math.min(.08,(ts-lastDraw)/1000));lastDraw=ts;lastState=st}requestAnimationFrame(loop)}
+const RAID_KEY='crypte.pillage.v1';
+let RAID_NEXT=false,raidStock=readRaid(),raidCacheHUD='';
+function readRaid(){
+ try{
+  const r=JSON.parse(localStorage.getItem(RAID_KEY)||'{}');
+  const n=v=>Math.max(0,Math.min(9999,Number.isFinite(+v)?Math.trunc(+v):0));
+  return {silk:n(r.silk),iron:n(r.iron),crafted:r.crafted===true,equip:r.crafted===true&&r.equip===true};
+ }catch{return {silk:0,iron:0,crafted:false,equip:false}}
+}
+function raidSave(r){try{localStorage.setItem(RAID_KEY,JSON.stringify(r));raidStock=r;return true}catch{return false}}
+const raidPanel=document.createElement('aside');raidPanel.id='pillage-hud';raidPanel.hidden=true;
+raidPanel.innerHTML='<b>PILLAGE</b><div id="raid-count"></div><div id="raid-route"></div><button id="raid-exit" class="b" type="button" onclick="raidExtract()">Extraire le butin</button><button id="raid-web" class="b s" type="button" onclick="raidPlaceWeb()">Piège de toile</button>';
+document.body.append(raidPanel);
+const raidStyle=document.createElement('style');raidStyle.textContent='#pillage-hud{position:fixed;z-index:12;right:max(8px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));padding:8px 10px;min-width:125px;max-width:51vw;color:#f8deb3;background:#17101deb;border:1px solid #82644c;border-radius:9px;font:13px/1.35 Georgia,serif;text-align:right;pointer-events:none;box-shadow:0 3px 12px #0009}#pillage-hud[hidden],#pillage-hud button[hidden]{display:none!important}#pillage-hud button{display:block;pointer-events:auto;touch-action:manipulation;width:100%;min-width:0;min-height:44px;padding:6px;margin:5px 0 0;font-size:13px}#raid-route{color:#a0e6d1}.raid-note{color:#e6d1b3;max-width:335px;line-height:1.45;font-size:14px;margin:6px auto 11px}.raid-stock{color:#ffcd8b;margin:8px 0;font-weight:bold}';
+document.head.append(raidStyle);
+const raidCount=$('raid-count'),raidRoute=$('raid-route'),raidExit=$('raid-exit'),raidWeb=$('raid-web');
+function raidMenu(){
+ setSt('menu');show(`<h2>Pillage</h2><div class=sub>Entrez. Fouillez. Revenez vivant.</div><p class=raid-note>Ramassez la soie et le fer. Chaque cache ouverte attire des renforts. Repartez par le portail quand vous le décidez : si vous mourez, vous perdez le sac, pas la réserve.</p><div class=raid-stock>Réserve : ${raidStock.silk} soie · ${raidStock.iron} fer</div><div class=sub>${CH[S.sel].n} · ${MP[S.map|0]}${raidStock.equip&&S.sel==='rd'?' · Piège équipé':''}</div><button class=b onclick="raidStart()">Entrer dans la crypte</button><button class="b s" onclick="raidForge()">Forge du camp</button><button class="b s" onclick="menu()">← Menu principal</button>`)
+}
+function raidForge(msg=''){
+ setSt('menu');const z=raidStock;
+ show(`<h2>Forge du camp</h2><div class=raid-stock>${z.silk} soie d’araignée · ${z.iron} fer runique</div><div class=row><div><b>Piège de toile</b><br><small>Rôdeur · 1 charge par pillage · retient les ennemis qui passent dessus.</small></div></div>${z.crafted?`<button class=b onclick="raidEquip()">${z.equip?'Retirer le piège':'Équiper le piège'}</button>`:`<button class=b ${z.silk<2||z.iron<2?'disabled':''} onclick="raidCraft()">Fabriquer · 2 soies + 2 fers</button>`}<p class=raid-note>${msg||'L’équipement fabriqué reste au camp, que vous rentriez vivant ou non.'}</p><button class="b s" onclick="raidMenu()">← Retour au pillage</button>`)
+}
+function raidCraft(){const z=raidStock;if(z.crafted||z.silk<2||z.iron<2)return;raidForge(raidSave({...z,silk:z.silk-2,iron:z.iron-2,crafted:true,equip:true})?'Piège forgé et équipé.':'Sauvegarde inaccessible ; aucun matériau dépensé.')}
+function raidEquip(){const z=raidStock;if(z.crafted)raidForge(raidSave({...z,equip:!z.equip})?'Équipement enregistré.':'Sauvegarde inaccessible.')}
+function raidStart(){RAID_NEXT=true;try{start()}finally{RAID_NEXT=false}}
+function raidInit(){
+ const b=S.map|0,m=7*knightScale108(p);safeSpawn32(p,b,m);
+ const r=G.raid={x:p.x,y:p.y,pockets:[],silk:0,iron:0,taken:0,next:14,charge:raidStock.equip&&p.classId==='rd'?1:0,damage:0,web:null};
+ p.nx=Infinity;G.ev=Infinity;raidCacheHUD='';
+ const spacing=21,q=[[0,0]],seen=new Set(['0,0']),dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+ for(let i=0;i<q.length;i++){
+  const [u,v]=q[i];
+  for(const [dx,dy] of dirs){
+   const a=u+dx,c=v+dy,k=a+','+c;
+   if(seen.has(k)||Math.hypot(a,c)>24)continue;
+   if([.25,.5,.75,1].some(w=>solid32(r.x+(u+w*dx)*spacing,r.y+(v+w*dy)*spacing,b,m)))continue;
+   seen.add(k);q.push([a,c]);
+  }
+ }
+ const seed=Math.random()*Math.PI*2;
+ for(let i=0;i<6;i++){
+  const a=seed+i*Math.PI/3,d=[110,155,215,263,343,410][i],xx=Math.cos(a)*d,yy=Math.sin(a)*d;
+  let best=null,distance=Infinity;
+  for(const [u,v] of q){
+   const x=r.x+u*spacing,y=r.y+v*spacing,t=(u*spacing-xx)**2+(v*spacing-yy)**2;
+   if(t>=distance||Math.hypot(u,v)*spacing<52||r.pockets.some(o=>Math.hypot(o.x-x,o.y-y)<49))continue;
+   best={x,y};distance=t;
+  }
+  if(best)r.pockets.push({...best,mat:i%2?'iron':'silk',n:i>=4?2:1,open:false});
+ }
+ if(r.pockets.length<4){r.pockets=[];for(let i=0;i<6;i++){const [u,v]=q[Math.min(i+1,q.length-1)];r.pockets.push({x:r.x+u*spacing,y:r.y+v*spacing,mat:i%2?'iron':'silk',n:1,open:false})}}
+}
+function raidHud(){
+ const r=G?.raid;raidPanel.hidden=st!=='play'||!r;if(raidPanel.hidden)return;
+ const d=Math.hypot(r.x-p.x,r.y-p.y),near=d<32;
+ const angle=(Math.atan2(r.y-p.y,r.x-p.x)+Math.PI*4)%(Math.PI*2),arrow=['→','↘','↓','↙','←','↖','↑','↗'][Math.round(angle/(Math.PI/4))%8];
+ const marker=near?'Portail d’extraction':arrow+' Portail · '+Math.ceil(d)+' pas',key=[r.silk,r.iron,r.taken,marker,r.charge].join('|');
+ if(key!==raidCacheHUD){raidCacheHUD=key;raidCount.textContent='Sac : '+r.silk+' soie · '+r.iron+' fer';raidRoute.textContent=marker+' · Alerte '+r.taken+'/6';raidExit.hidden=!near||r.taken<1;raidWeb.hidden=!r.charge;}
+}
+function raidExtract(){
+ const r=G?.raid;if(st==='play'&&r&&r.taken>0&&p.hp>0&&Math.hypot(p.x-r.x,p.y-r.y)<32)raidFinish(true);
+}
+function raidFinish(ok){
+ const r=G?.raid;if(!r||r.finished||st==='over')return;
+ if(ok&&!raidSave({...raidStock,silk:Math.min(9999,raidStock.silk+r.silk),iron:Math.min(9999,raidStock.iron+r.iron)})){say('Impossible d’enregistrer. Réessayez au portail.');return}
+ r.finished=true;
+ if(ok)document.dispatchEvent(new CustomEvent('crypte:raid-extract',{detail:{classId:p.classId,map:S.map|0,silk:r.silk,iron:r.iron,caches:r.taken,damage:r.damage,seconds:G.t,kills:G.k}}));
+ setSt('over');setTr(ok?'win':'lose');
+ show(`<h2>${ok?'Butin à l’abri':'Pillage perdu'}</h2><p class=raid-note>${ok?'Rapporté : '+r.silk+' soie d’araignée · '+r.iron+' fer runique.':'Votre sac est perdu. La réserve du camp et les équipements déjà forgés restent intacts.'}</p><button class=b onclick="raidForge()">Ouvrir la forge</button><button class="b s" onclick="raidMenu()">Nouveau pillage</button><button class="b s" onclick="menu()">Menu principal</button>`)
+}
+function raidPlaceWeb(){const r=G?.raid;if(!r||!r.charge||st!=='play')return;r.charge=0;r.web={x:p.x,y:p.y,end:G.t+8};say('Piège de toile posé');raidHud()}
+function raidWave(r,n){
+ const types=LV[S.map|0].e,nmax=Math.min(n,Math.max(0,20+r.taken*4-E.length));
+ for(let i=0;i<nmax;i++){
+  const a=Math.random()*Math.PI*2;
+  spawn(types[Math.floor(Math.random()*Math.min(types.length,2+r.taken))],a);
+  const e=E.at(-1);e.x=p.x+Math.cos(a)*(130+i*4);e.y=p.y+Math.sin(a)*(130+i*4);safeSpawn32(e,S.map|0,5);
+ }
+}
+function raidTick(){
+ const r=G.raid;
+ for(const o of r.pockets){
+  if(o.open||Math.hypot(o.x-p.x,o.y-p.y)>21)continue;
+  o.open=true;r[o.mat]+=o.n;r.taken++;r.next=Math.min(r.next,G.t+4);
+  say('+'+o.n+(o.mat==='iron'?' fer runique':' soie d’araignée')+' · Alerte '+r.taken);raidWave(r,1+r.taken);
+ }
+ if(G.t>=r.next){r.next=G.t+Math.max(2.4,9-r.taken*.9);raidWave(r,1+Math.ceil(r.taken*.65))}
+ if(r.web&&G.t>=r.web.end)r.web=null;
+ if(r.web)for(const e of E)if(!e.dead&&!e.B&&Math.hypot(e.x-r.web.x,e.y-r.web.y)<42+e.r)e.sl=Math.max(e.sl||0,.24);
+ raidHud();
+}
+function raidDraw(X,Y,on){
+ const r=G.raid,tag=(s,a,b,c)=>{x.font='bold 11px Georgia';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#120e1a';x.strokeText(s,a,b);x.fillStyle=c;x.fillText(s,a,b)};x.save();
+ if(on(r.x,r.y)){
+  const a=X(r.x),b=Y(r.y);x.strokeStyle='#70e3be';x.fillStyle='#245d53a0';x.lineWidth=2;x.beginPath();x.ellipse(a,b+3,28,15,0,0,Math.PI*2);x.fill();x.stroke();
+  x.beginPath();x.arc(a,b-9,15,Math.PI,Math.PI*2);x.stroke();tag('PORTAIL',a,b-30,'#b9ffe0');
+ }
+ for(const o of r.pockets){
+  if(o.open||!on(o.x,o.y))continue;const a=X(o.x),b=Y(o.y),c=o.mat==='iron'?'#e9b04f':'#e0e9f4';
+  x.shadowColor=c;x.shadowBlur=7;x.fillStyle='#2c1820';x.strokeStyle=c;x.lineWidth=2;x.fillRect(a-9,b-7,18,13);x.strokeRect(a-9,b-7,18,13);x.beginPath();x.moveTo(a-9,b-1);x.lineTo(a+9,b-1);x.stroke();x.shadowBlur=0;tag(o.mat==='iron'?'FER':'SOIE',a,b-13,c);
+ }
+ if(r.web&&on(r.web.x,r.web.y)){
+  x.translate(X(r.web.x),Y(r.web.y));x.strokeStyle='#b3e3ec';x.lineWidth=1.25;
+  for(let a=0;a<8;a++){let z=a*Math.PI/4;x.beginPath();x.moveTo(0,0);x.lineTo(40*Math.cos(z),29*Math.sin(z));x.stroke()}
+  for(const q of [.25,.5,.75,1]){x.beginPath();x.ellipse(0,0,q*40,q*29,0,0,Math.PI*2);x.stroke()}
+ }
+ x.restore();
+}
+addEventListener('keydown',e=>{if(!e.repeat&&e.code==='KeyE')raidExtract();if(!e.repeat&&e.code==='KeyR')raidPlaceWeb()});
+
 menu();requestAnimationFrame(loop);
 </script></body></html>

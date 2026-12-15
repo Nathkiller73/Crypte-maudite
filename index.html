@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V113</title><meta name="crypte-version" content="113"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Crypte Maudite · V114</title><meta name="crypte-version" content="114"><meta name="claude:search" content="Jeu de survie mobile en pixel art dark fantasy, façon Vampire Survivors. On déplace un héros au joystick tactile, les armes tirent automatiquement contre des hordes de monstres et de boss. Améliorations à chaque niveau, boutique permanente et personnages à débloquer."><style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;background:#0b0710;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,serif;color:#e8d9b0}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
@@ -826,11 +826,23 @@ function hiverDraw109(st,px,py,w,h,t,opacity=1,ctx=x){
  ctx.globalAlpha*=.75;ctx.drawImage(HIVER_PRISMS109,px-dw/2,py-dh/2,dw,dh);
  ctx.restore();return true;
 }
+const PAIRS114=new Image(); PAIRS114.decoding='async'; PAIRS114.src='assets/forge114/forge-brume.webp';
+function approvedPair114(q,px,py,t,g=x){
+ const key=q.link69?.join('+'), j=key==='axe63+halberd63'?0:key==='sha+venom55'?1:-1;
+ if(j<0||PAIRS114.naturalWidth!==1536||PAIRS114.naturalHeight!==768||t<q.start)return false;
+ const age=t-q.last;
+ if(age<0)return false;
+ if(j===0&&age>=.27)return true;
+ const u=j===0?age/.27:Math.max(0,Math.min(.999,(t-q.start)/Math.max(.01,q.end-q.start)));
+ const i=Math.min(15,Math.floor(u*16)), size=q.r*2.27;
+ g.save();g.globalAlpha=j===1?(q.left<=0?Math.max(0,1-age/.35):.66+.34*Math.cos(Math.PI*Math.min(.999,age/.54))):1;
+ g.drawImage(PAIRS114,192*(i%8),192*(2*j+(i>>3)),192,192,px-size/2,py-size/2,size,size);g.restore();return true;
+}
 function drawClassFields55(X,Y,on,t){
  if(!G.fields55?.length)return;
  for(const q of G.fields55){if(!on(q.x,q.y))continue;
   const cfg=CLASS_SKILLS55[q.id],color=color28(q.id,q.L),hot=t-q.last<.24,warm=t<q.start,px=X(q.x),py=Y(q.y)+10;
-  if(rangerSnare102(q,px,py,t)||sacredField104(q,px,py,t)||bucherField107(q,px,py,t))continue;
+  if(approvedPair114(q,px,py,t)||rangerSnare102(q,px,py,t)||sacredField104(q,px,py,t)||bucherField107(q,px,py,t))continue;
   if(hiverField109(q)&&hiverReady109())continue;
   if(q.id==='venom55'&&!warm&&!q.link69&&spellZone101(2,px,py,q.r,Math.min(1,Math.max(0,(t-q.last)/.54)),q.L>=6))continue;
   x.save();x.globalAlpha=warm?.49:hot?.85:.57;x.fillStyle=color+'25';x.strokeStyle=color;x.lineWidth=hot?2.45:1.25;
